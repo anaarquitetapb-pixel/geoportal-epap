@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f43"><title>GeoPortal EPAP | Análise Configuracional</title><meta name="description" content="Configuração espacial e inserção urbana dos equipamentos institucionais."><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><button id="menuBtn" class="mobile-menu" aria-label="Abrir menu">☰</button><img src="logo.png" alt="Identidade visual do GeoPortal EPAP"><div class="brand"><strong>GeoPortal EPAP</strong><span>Portal de Análise Configuracional</span><small>ESPAÇO E PODER · ARQUITETURA DOS PARLAMENTOS</small></div>
+<nav id="nav">
+<button data-view="start" class="active"><span class="nav-icon">⌂</span><span>Comece Aqui</span></button>
+<button data-view="map"><span class="nav-icon">⌖</span><span>Mapas</span></button>
+<button data-view="tables"><span class="nav-icon">▤</span><span>Gráficos</span></button>
+<button data-view="asa"><span class="nav-icon">⌁</span><span>ASA</span></button>
+<button data-view="method"><span class="nav-icon">⇢</span><span>Etapas Metodológicas</span></button>
+<button data-view="gallery"><span class="nav-icon">▧</span><span>Mapas e Imagens</span></button>
+<button data-view="articles"><span class="nav-icon">▣</span><span>Artigos</span></button>
+<button data-view="access"><span class="nav-icon">↗</span><span>Acesso e Pesquisa</span></button>
+<button data-view="review"><span class="nav-icon">✎</span><span>Para Revisar e Lembrar</span></button>
+</nav></header>
+<section id="view-start" class="page start-page">
+<a class="hero-entry-image" href="#view-map" data-goto="map" aria-label="Explorar o GeoPortal EPAP"><img src="images/entrada-geoportal.png" alt="Arquitetura, poder e configuração espacial: uma análise das sedes institucionais em pequenas cidades da Paraíba. Um ambiente de consulta e exploração territorial das pequenas cidades da Paraíba. Explorar o Geoportal."></a>
+<div class="intro-options">
+<button class="intro-option" data-panel="authorPanel"><span class="intro-icon">♙</span><strong>Sobre a autora</strong><small>Apresentação e trajetória acadêmica</small></button>
+<button class="intro-option" data-panel="researchPanel"><span class="intro-icon">⌕</span><strong>Sobre a pesquisa</strong><small>Contexto, objetivos e fundamentação</small></button>
+</div>
+<div id="authorPanel" class="intro-expanded" hidden><div class="author-layout"><img id="authorPhoto" alt="Fotografia da autora"><div><span class="kicker">APRESENTAÇÃO</span><h2>Sobre a autora</h2><div id="bioText"></div></div></div></div>
+<div id="researchPanel" class="intro-expanded" hidden><span class="kicker">PESQUISA</span><h2>O que este portal investiga</h2><div id="researchText"></div></div>
+</section>
+<section id="view-map" class="page map-page" hidden>
+<aside class="sidebar"><div class="sidehead"><span class="kicker">EXPLORADOR TERRITORIAL</span><h2>Camadas de informação</h2><p>Ative ou desative as camadas e aproxime a visualização por município.</p></div>
+<div class="group-title">BASE TERRITORIAL DO ESTADO</div><div id="stateLayers"></div>
+<div class="group-title">MUNICÍPIOS ESTUDADOS</div><div id="cityLayerGroups"></div>
+
+</aside>
+<div class="mapwrap"><div id="map"></div><div class="legend-panel map-legend" id="legendPanel"><b>Legenda cartográfica</b><div id="legendContent">Ative uma camada temática para visualizar sua legenda.</div></div><div class="maptools"><button id="overview">Paraíba</button><button data-base="streets" class="basemap active">Ruas</button><button data-base="satellite" class="basemap">Satélite</button><button data-base="none" class="basemap">Sem fundo</button><button data-base="black" class="basemap">Preto</button></div><div id="mapStatus" class="map-status">Selecione camadas no painel.</div></div>
+</section>
+<section id="view-tables" class="page content-page" hidden><span class="kicker">DADOS SOCIODEMOGRÁFICOS</span><h1>Indicadores gerais dos municípios</h1><p>População estimada pelo IBGE (2026), renda média em salários mínimos e percentual de alfabetização, conforme a planilha geral enviada.</p><div class="table-scroll"><table id="generalTable"></table></div>
+<div class="chart-section" id="chartSection"><div class="chart-head"><div><span class="kicker">PAINEL DE INDICADORES</span><h2>Comparação entre municípios</h2><p>Selecione os indicadores e municípios para comparar os valores médios.</p></div><button id="toggleChart">Ocultar painel</button></div><div id="chartControls" class="chart-controls"></div><div id="charts" class="charts-grid"></div><p class="source-note">A população é apresentada exclusivamente nos gráficos e tabelas gerais, não como camada cartográfica.</p></div>
+</section>
+<section id="view-asa" class="page content-page" hidden><span class="kicker">ANÁLISE SEGMENTAR ANGULAR</span><h1>Indicadores configuracionais e equipamentos institucionais</h1><p>Consulta das tabelas de atributos das redes NAIN e NACH por município. Selecione a cidade e o indicador para visualizar os segmentos e seus atributos.</p><div class="asa-controls"><label>Município <select id="asaCity"></select></label><label>Camada ASA <select id="asaMetric"><option value="nain">NAIN · Integração angular</option><option value="nach">NACH · Escolha angular</option></select></label></div><div id="asaInfo" class="source-note"></div><div class="table-scroll"><table id="asaTable"></table></div><div class="table-pager"><button id="asaPrev">← Anterior</button><span id="asaPage"></span><button id="asaNext">Próxima →</button></div></section>
+<section id="view-method" class="page content-page" hidden><span class="kicker">PROCEDIMENTOS E BASES DE DADOS</span><h1>Etapas metodológicas</h1><p>A investigação articula representação da rede viária por Road Centre Lines (RCL), Análise Segmentar Angular (ASA) e indicadores sociodemográficos.</p><img id="flowchart" class="flowchart" alt="Fluxograma metodológico da pesquisa"><div class="method-cards"><article><b>01 · Base territorial</b><p>Delimitação municipal e organização dos recortes urbanos das oito cidades paraibanas.</p></article><article><b>02 · Rede viária (RCL)</b><p>Representação da rede por linhas centrais das vias, com preparação e recorte utilizando Python/OSMnx.</p></article><article><b>03 · Análise configuracional</b><p>Análise Segmentar Angular no DepthmapX, com indicadores NAIN (integração) e NACH (escolha).</p></article><article><b>04 · Dados sociodemográficos</b><p>Integração dos dados de renda e alfabetização por setores censitários e população municipal.</p></article><article><b>05 · Geoprocessamento e integração</b><p>Organização, tratamento e visualização das informações no QGIS e em ambiente web.</p></article></div><p class="source-note">Softwares: QGIS, Python/OSMnx e DepthmapX. Bases sociodemográficas: IBGE.</p></section>
+<section id="view-gallery" class="page content-page" hidden><span class="kicker">PRODUTOS GRÁFICOS DA PESQUISA</span><h1>Mapas e imagens</h1><p>Mapas temáticos, registros dos equipamentos institucionais e produtos gráficos produzidos durante a pesquisa.</p><div id="galleryGrid" class="gallery-grid"></div></section>
+<section id="view-articles" class="page content-page" hidden><span class="kicker">PRODUÇÃO CIENTÍFICA</span><h1>Artigos e documentos</h1><p>Biblioteca de artigos e textos de referência utilizados na pesquisa.</p><div id="articleGrid" class="article-grid"></div></section>
+<section id="view-access" class="page content-page access-page" hidden><span class="kicker">REPOSITÓRIO DE RECURSOS</span><h1>Acesso e pesquisa</h1><p>Plataformas, ferramentas e bases de dados utilizadas como suporte à pesquisa em Arquitetura, Urbanismo, Geoprocessamento e Análise Espacial.</p><div id="accessFilters" class="access-filters"></div><div id="accessGrid" class="access-grid"></div></section>
+<section id="view-review" class="page content-page" hidden><span class="kicker">MATERIAL DE CONSULTA</span><h1>Para Revisar e Lembrar</h1><p>Espaço destinado às imagens de referência e materiais visuais que serão reunidos para consulta rápida.</p><div id="reviewGrid" class="gallery-grid"></div></section>
+<div id="imageModal" class="image-modal" hidden role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem"><button type="button" class="image-modal-close" aria-label="Fechar imagem">×</button><img id="imageModalContent" alt=""><a id="imageModalDownload" download>Baixar imagem</a></div>
+<footer><span>GeoPortal EPAP · Portal de Análise Configuracional</span><span>Pesquisa e organização de dados · Paraíba, Brasil</span></footer>
+<script src="vendor/leaflet.js"></script><script src="app.js"></script></body></html>

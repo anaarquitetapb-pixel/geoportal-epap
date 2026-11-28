@@ -1,0 +1,1204 @@
+{
+  "cities": [
+    {
+      "id": "agua-branca",
+      "name": "Água Branca",
+      "order": 1
+    },
+    {
+      "id": "baia-da-traicao",
+      "name": "Baía da Traição",
+      "order": 2
+    },
+    {
+      "id": "juru",
+      "name": "Juru",
+      "order": 3
+    },
+    {
+      "id": "marcacao",
+      "name": "Marcação",
+      "order": 4
+    },
+    {
+      "id": "nova-floresta",
+      "name": "Nova Floresta",
+      "order": 5
+    },
+    {
+      "id": "cachoeira-dos-indios",
+      "name": "Cachoeira dos Índios",
+      "order": 6
+    },
+    {
+      "id": "pirpirituba",
+      "name": "Pirpirituba",
+      "order": 7
+    },
+    {
+      "id": "umbuzeiro",
+      "name": "Umbuzeiro",
+      "order": 8
+    }
+  ],
+  "layers": [
+    {
+      "id": "paraiba-municipios-2025",
+      "city": null,
+      "cityName": "Paraíba",
+      "name": "Municípios da Paraíba · IBGE 2025",
+      "type": "state",
+      "group": "territorial",
+      "url": "data/paraiba-municipios-2025.geojson",
+      "count": 223,
+      "metric": null,
+      "source": "PB_Municipios_2025.shp · IBGE, Malha Municipal 2025"
+    },
+    {
+      "id": "agua-branca-nach",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/agua-branca-nach.geojson",
+      "count": 553,
+      "metric": "NACH",
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Análise NACH.geojson"
+    },
+    {
+      "id": "agua-branca-nain",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/agua-branca-nain.geojson",
+      "count": 553,
+      "metric": "NAIN",
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Análise NAIN.geojson"
+    },
+    {
+      "id": "agua-branca-institution-camara-de-vereadores",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/agua-branca-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Câmara.geojson"
+    },
+    {
+      "id": "agua-branca-institution-forum",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Fórum",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/agua-branca-institution-forum.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Fórum.geojson"
+    },
+    {
+      "id": "agua-branca-municipality",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/agua-branca-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Município de Àgua Branca.geojson"
+    },
+    {
+      "id": "agua-branca-institution-prefeitura",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/agua-branca-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "agua-branca-roads",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/agua-branca-roads.geojson",
+      "count": 1482,
+      "metric": null,
+      "source": "1_ÁGUA BRANCA/Dados Configuracionais/Rede Viária Drive.geojson"
+    },
+    {
+      "id": "agua-branca-literacy",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/agua-branca-literacy.geojson",
+      "count": 13,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "1_ÁGUA BRANCA/Dados Sociodemográficos/Alfabetização Setores censitários.geojson"
+    },
+    {
+      "id": "agua-branca-income",
+      "city": "agua-branca",
+      "cityName": "Água Branca",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/agua-branca-income.geojson",
+      "count": 13,
+      "metric": "RENDA_SM",
+      "source": "1_ÁGUA BRANCA/Dados Sociodemográficos/Renda Setores censitários.geojson"
+    },
+    {
+      "id": "baia-da-traicao-nach",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/baia-da-traicao-nach.geojson",
+      "count": 348,
+      "metric": "NACH",
+      "source": "2_BAIA DA TRAIÇÃO/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "baia-da-traicao-nain",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/baia-da-traicao-nain.geojson",
+      "count": 348,
+      "metric": "NAIN",
+      "source": "2_BAIA DA TRAIÇÃO/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "baia-da-traicao-institution-camara-de-vereadores",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/baia-da-traicao-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "2_BAIA DA TRAIÇÃO/Dados Configuracionais/Camara.geojson"
+    },
+    {
+      "id": "baia-da-traicao-municipality",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/baia-da-traicao-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "2_BAIA DA TRAIÇÃO/Dados Configuracionais/Municipio Baia da Traição.geojson"
+    },
+    {
+      "id": "baia-da-traicao-institution-prefeitura",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/baia-da-traicao-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "2_BAIA DA TRAIÇÃO/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "baia-da-traicao-roads",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/baia-da-traicao-roads.geojson",
+      "count": 468,
+      "metric": null,
+      "source": "2_BAIA DA TRAIÇÃO/Dados Configuracionais/Rede viária Drive.geojson"
+    },
+    {
+      "id": "baia-da-traicao-literacy",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/baia-da-traicao-literacy.geojson",
+      "count": 19,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "2_BAIA DA TRAIÇÃO/Dados Sociodemográficos/Alfabetização Setores Censitários.geojson"
+    },
+    {
+      "id": "baia-da-traicao-income",
+      "city": "baia-da-traicao",
+      "cityName": "Baía da Traição",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/baia-da-traicao-income.geojson",
+      "count": 19,
+      "metric": "RENDA_SM",
+      "source": "2_BAIA DA TRAIÇÃO/Dados Sociodemográficos/Renda Setores Censitários.geojson"
+    },
+    {
+      "id": "juru-nach",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/juru-nach.geojson",
+      "count": 449,
+      "metric": "NACH",
+      "source": "3_JURU/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "juru-nain",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/juru-nain.geojson",
+      "count": 449,
+      "metric": "NAIN",
+      "source": "3_JURU/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "juru-institution-camara-de-vereadores",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/juru-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "3_JURU/Dados Configuracionais/Camara.geojson"
+    },
+    {
+      "id": "juru-municipality",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/juru-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "3_JURU/Dados Configuracionais/Municipio Juru.geojson"
+    },
+    {
+      "id": "juru-institution-prefeitura",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/juru-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "3_JURU/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "juru-roads",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/juru-roads.geojson",
+      "count": 1663,
+      "metric": null,
+      "source": "3_JURU/Dados Configuracionais/Rede viaria Drive.geojson"
+    },
+    {
+      "id": "juru-literacy",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/juru-literacy.geojson",
+      "count": 15,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "3_JURU/Dados Sociodemográficos/Alfabetização setores censitários.geojson"
+    },
+    {
+      "id": "juru-income",
+      "city": "juru",
+      "cityName": "Juru",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/juru-income.geojson",
+      "count": 15,
+      "metric": "RENDA_SM",
+      "source": "3_JURU/Dados Sociodemográficos/Renda setores censitários.geojson"
+    },
+    {
+      "id": "marcacao-nach",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/marcacao-nach.geojson",
+      "count": 201,
+      "metric": "NACH",
+      "source": "4_MARCAÇÃO/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "marcacao-nain",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/marcacao-nain.geojson",
+      "count": 201,
+      "metric": "NAIN",
+      "source": "4_MARCAÇÃO/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "marcacao-institution-camara-de-vereadores",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/marcacao-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "4_MARCAÇÃO/Dados Configuracionais/Camara.geojson"
+    },
+    {
+      "id": "marcacao-municipality",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/marcacao-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "4_MARCAÇÃO/Dados Configuracionais/Municipio Marcação.geojson"
+    },
+    {
+      "id": "marcacao-institution-prefeitura",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/marcacao-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "4_MARCAÇÃO/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "marcacao-roads",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/marcacao-roads.geojson",
+      "count": 442,
+      "metric": null,
+      "source": "4_MARCAÇÃO/Dados Configuracionais/Rede viária Drive.geojson"
+    },
+    {
+      "id": "marcacao-literacy",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/marcacao-literacy.geojson",
+      "count": 11,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "4_MARCAÇÃO/Dados Sociodemográficos/Alfabetização Setores censitários.geojson"
+    },
+    {
+      "id": "marcacao-income",
+      "city": "marcacao",
+      "cityName": "Marcação",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/marcacao-income.geojson",
+      "count": 11,
+      "metric": "RENDA_SM",
+      "source": "4_MARCAÇÃO/Dados Sociodemográficos/Renda Setores censitários.geojson"
+    },
+    {
+      "id": "nova-floresta-nach",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/nova-floresta-nach.geojson",
+      "count": 713,
+      "metric": "NACH",
+      "source": "5_NOVA FLORESTA/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "nova-floresta-nain",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/nova-floresta-nain.geojson",
+      "count": 713,
+      "metric": "NAIN",
+      "source": "5_NOVA FLORESTA/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "nova-floresta-institution-camara-de-vereadores",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/nova-floresta-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "5_NOVA FLORESTA/Dados Configuracionais/Camara.geojson"
+    },
+    {
+      "id": "nova-floresta-municipality",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/nova-floresta-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "5_NOVA FLORESTA/Dados Configuracionais/Municipio Nova Floresta.geojson"
+    },
+    {
+      "id": "nova-floresta-institution-prefeitura",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/nova-floresta-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "5_NOVA FLORESTA/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "nova-floresta-roads",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/nova-floresta-roads.geojson",
+      "count": 958,
+      "metric": null,
+      "source": "5_NOVA FLORESTA/Dados Configuracionais/Rede Viária Drive.geojson"
+    },
+    {
+      "id": "nova-floresta-literacy",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/nova-floresta-literacy.geojson",
+      "count": 19,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "5_NOVA FLORESTA/Dados Sociodemográficos/Alfabetização setores censitários.geojson"
+    },
+    {
+      "id": "nova-floresta-income",
+      "city": "nova-floresta",
+      "cityName": "Nova Floresta",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/nova-floresta-income.geojson",
+      "count": 19,
+      "metric": "RENDA_SM",
+      "source": "5_NOVA FLORESTA/Dados Sociodemográficos/Renda setores censitários.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-nach",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/cachoeira-dos-indios-nach.geojson",
+      "count": 276,
+      "metric": "NACH",
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-nain",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/cachoeira-dos-indios-nain.geojson",
+      "count": 276,
+      "metric": "NAIN",
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-municipality",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/cachoeira-dos-indios-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Configuracionais/Municipio Cachoeira dos índios.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-institution-prefeitura-e-camara",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "Prefeitura e Câmara",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/cachoeira-dos-indios-institution-prefeitura-e-camara.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Configuracionais/Prefeitura e Camara.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-roads",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/cachoeira-dos-indios-roads.geojson",
+      "count": 1030,
+      "metric": null,
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Configuracionais/Rede Viária Drive.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-literacy",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/cachoeira-dos-indios-literacy.geojson",
+      "count": 10,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Sociodemográficos/Alfabetização Setores censitários.geojson"
+    },
+    {
+      "id": "cachoeira-dos-indios-income",
+      "city": "cachoeira-dos-indios",
+      "cityName": "Cachoeira dos Índios",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/cachoeira-dos-indios-income.geojson",
+      "count": 10,
+      "metric": "RENDA_SM",
+      "source": "6_CACHOEIRA DOS ÍNDIOS/Dados Sociodemográficos/Renda Setores censitários.geojson"
+    },
+    {
+      "id": "pirpirituba-nach",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/pirpirituba-nach.geojson",
+      "count": 519,
+      "metric": "NACH",
+      "source": "7_PIRPIRITUBA/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "pirpirituba-nain",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/pirpirituba-nain.geojson",
+      "count": 519,
+      "metric": "NAIN",
+      "source": "7_PIRPIRITUBA/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "pirpirituba-institution-camara-de-vereadores",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/pirpirituba-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "7_PIRPIRITUBA/Dados Configuracionais/Camara.geojson"
+    },
+    {
+      "id": "pirpirituba-municipality",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/pirpirituba-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "7_PIRPIRITUBA/Dados Configuracionais/Municipio Pirpirituba.geojson"
+    },
+    {
+      "id": "pirpirituba-institution-prefeitura",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/pirpirituba-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "7_PIRPIRITUBA/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "pirpirituba-roads",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/pirpirituba-roads.geojson",
+      "count": 635,
+      "metric": null,
+      "source": "7_PIRPIRITUBA/Dados Configuracionais/Rede viária Drive.geojson"
+    },
+    {
+      "id": "pirpirituba-literacy",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/pirpirituba-literacy.geojson",
+      "count": 16,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "7_PIRPIRITUBA/Dados Sociodemográficos/Alfabetização Setores censitários.geojson"
+    },
+    {
+      "id": "pirpirituba-income",
+      "city": "pirpirituba",
+      "cityName": "Pirpirituba",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/pirpirituba-income.geojson",
+      "count": 16,
+      "metric": "RENDA_SM",
+      "source": "7_PIRPIRITUBA/Dados Sociodemográficos/Renda Setores censitários.geojson"
+    },
+    {
+      "id": "umbuzeiro-nach",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "NACH · Escolha angular",
+      "type": "nach",
+      "group": "configurational",
+      "url": "data/umbuzeiro-nach.geojson",
+      "count": 258,
+      "metric": "NACH",
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Analise NACH.geojson"
+    },
+    {
+      "id": "umbuzeiro-nain",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "NAIN · Integração angular",
+      "type": "nain",
+      "group": "configurational",
+      "url": "data/umbuzeiro-nain.geojson",
+      "count": 258,
+      "metric": "NAIN",
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Analise NAIN.geojson"
+    },
+    {
+      "id": "umbuzeiro-institution-camara-de-vereadores",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Câmara de Vereadores",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/umbuzeiro-institution-camara-de-vereadores.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Camara.geojson"
+    },
+    {
+      "id": "umbuzeiro-institution-forum",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Fórum",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/umbuzeiro-institution-forum.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Forum.geojson"
+    },
+    {
+      "id": "umbuzeiro-municipality",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Limite municipal",
+      "type": "municipality",
+      "group": "territorial",
+      "url": "data/umbuzeiro-municipality.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Municipio Umbuzeiro.geojson"
+    },
+    {
+      "id": "umbuzeiro-institution-prefeitura",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Prefeitura",
+      "type": "institution",
+      "group": "configurational",
+      "url": "data/umbuzeiro-institution-prefeitura.geojson",
+      "count": 1,
+      "metric": null,
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Prefeitura.geojson"
+    },
+    {
+      "id": "umbuzeiro-roads",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Rede viária · RCL (Drive)",
+      "type": "roads",
+      "group": "configurational",
+      "url": "data/umbuzeiro-roads.geojson",
+      "count": 642,
+      "metric": null,
+      "source": "8_UMBUZEIRO/Dados Configuracionais/Rede Viária Drive.geojson"
+    },
+    {
+      "id": "umbuzeiro-literacy",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Alfabetização · setores censitários",
+      "type": "literacy",
+      "group": "sociodemographic",
+      "url": "data/umbuzeiro-literacy.geojson",
+      "count": 9,
+      "metric": "PERC_ALFABETIZACAO",
+      "source": "8_UMBUZEIRO/Dados Sociodemográficos/Alfabetização setores censitários.geojson"
+    },
+    {
+      "id": "umbuzeiro-income",
+      "city": "umbuzeiro",
+      "cityName": "Umbuzeiro",
+      "name": "Renda · setores censitários",
+      "type": "income",
+      "group": "sociodemographic",
+      "url": "data/umbuzeiro-income.geojson",
+      "count": 9,
+      "metric": "RENDA_SM",
+      "source": "8_UMBUZEIRO/Dados Sociodemográficos/Renda setores censitários.geojson"
+    }
+  ],
+  "images": [
+    {
+      "name": "Água Branca · Fórum",
+      "url": "images/agua-branca-imagem-forum.png",
+      "city": "Água Branca",
+      "kind": "institution"
+    },
+    {
+      "name": "Água Branca · Prefeitura",
+      "url": "images/agua-branca-imagem-prefeitura.png",
+      "city": "Água Branca",
+      "kind": "institution"
+    },
+    {
+      "name": "Água Branca · Camara",
+      "url": "images/agua-branca-imagem-camara.png",
+      "city": "Água Branca",
+      "kind": "institution"
+    },
+    {
+      "name": "Baía da Traição · Prefeitura",
+      "url": "images/baia-da-traicao-imagem-prefeitura.png",
+      "city": "Baía da Traição",
+      "kind": "institution"
+    },
+    {
+      "name": "Baía da Traição · Camara",
+      "url": "images/baia-da-traicao-imagem-camara.png",
+      "city": "Baía da Traição",
+      "kind": "institution"
+    },
+    {
+      "name": "Juru · Prefeitura",
+      "url": "images/juru-imagem-prefeitura.png",
+      "city": "Juru",
+      "kind": "institution"
+    },
+    {
+      "name": "Juru · Camara",
+      "url": "images/juru-imagem-camara.png",
+      "city": "Juru",
+      "kind": "institution"
+    },
+    {
+      "name": "Marcação · Prefeitura",
+      "url": "images/marcacao-imagem-prefeitura.png",
+      "city": "Marcação",
+      "kind": "institution"
+    },
+    {
+      "name": "Marcação · Camara",
+      "url": "images/marcacao-imagem-camara.png",
+      "city": "Marcação",
+      "kind": "institution"
+    },
+    {
+      "name": "Nova Floresta · Prefeitura",
+      "url": "images/nova-floresta-imagem-prefeitura.png",
+      "city": "Nova Floresta",
+      "kind": "institution"
+    },
+    {
+      "name": "Nova Floresta · Camara",
+      "url": "images/nova-floresta-imagem-camara.png",
+      "city": "Nova Floresta",
+      "kind": "institution"
+    },
+    {
+      "name": "Cachoeira dos Índios · Prefeitura",
+      "url": "images/cachoeira-dos-indios-imagem-prefeitura.png",
+      "city": "Cachoeira dos Índios",
+      "kind": "institution"
+    },
+    {
+      "name": "Pirpirituba · Prefeitura",
+      "url": "images/pirpirituba-imagem-prefeitura.png",
+      "city": "Pirpirituba",
+      "kind": "institution"
+    },
+    {
+      "name": "Pirpirituba · Camara",
+      "url": "images/pirpirituba-imagem-camara.png",
+      "city": "Pirpirituba",
+      "kind": "institution"
+    },
+    {
+      "name": "Umbuzeiro · Forum",
+      "url": "images/umbuzeiro-imagem-forum.png",
+      "city": "Umbuzeiro",
+      "kind": "institution"
+    },
+    {
+      "name": "Umbuzeiro · Camara",
+      "url": "images/umbuzeiro-imagem-camara.png",
+      "city": "Umbuzeiro",
+      "kind": "institution"
+    },
+    {
+      "name": "NAIN",
+      "url": "images/mapa-nain.jpg",
+      "city": "Pesquisa",
+      "kind": "map"
+    },
+    {
+      "name": "NACH",
+      "url": "images/mapa-nach.jpg",
+      "city": "Pesquisa",
+      "kind": "map"
+    },
+    {
+      "name": "Renda e Asa",
+      "url": "images/mapa-renda-e-asa.jpg",
+      "city": "Pesquisa",
+      "kind": "map"
+    },
+    {
+      "name": "Localização",
+      "url": "images/mapa-localizacao.jpg",
+      "city": "Pesquisa",
+      "kind": "map"
+    },
+    {
+      "name": "Evolução Populacional dos Municípios da Paraíba",
+      "url": "images/mapa-evolucao-populacional-dos-municipios-da-paraiba.png",
+      "city": "Pesquisa",
+      "kind": "map"
+    },
+    {
+      "name": "Alfabetização e Asa",
+      "url": "images/mapa-alfabetizacao-e-asa.jpg",
+      "city": "Pesquisa",
+      "kind": "map"
+    },
+    {
+      "name": "Fluxograma Metodológico e Análise ASA",
+      "url": "images/mapa-fluxograma-metodologico-e-analise-asa.png",
+      "city": "Pesquisa",
+      "kind": "map"
+    }
+  ],
+  "indicators": [
+    {
+      "city": "Água Branca",
+      "origin": 1959,
+      "population": 9582,
+      "income": 1.10799,
+      "literacy": 84.1968,
+      "NAIN": 0.734002,
+      "NACH": 0.912765,
+      "prefeituraNAIN": 0.910589278,
+      "prefeituraNACH": 1.01,
+      "camaraNAIN": 0.88,
+      "camaraNACH": 1.12,
+      "forumNAIN": 0.76,
+      "forumNACH": 1.1
+    },
+    {
+      "city": "Baía da Traição",
+      "origin": 1962,
+      "population": 9830,
+      "income": 1.17236,
+      "literacy": 79.8959,
+      "NAIN": 0.342669,
+      "NACH": 0.932567,
+      "prefeituraNAIN": 0.83,
+      "prefeituraNACH": 1.1,
+      "camaraNAIN": 0.82,
+      "camaraNACH": 1,
+      "forumNAIN": "***",
+      "forumNACH": "***"
+    },
+    {
+      "city": "Cachoeira dos Índios",
+      "origin": 1961,
+      "population": 9319,
+      "income": 1.04038,
+      "literacy": 78.1219,
+      "NAIN": 1.15663,
+      "NACH": 0.931916,
+      "prefeituraNAIN": 1.07,
+      "prefeituraNACH": 0.88,
+      "camaraNAIN": 1.07,
+      "camaraNACH": 0.88,
+      "forumNAIN": "***",
+      "forumNACH": "***"
+    },
+    {
+      "city": "Juru",
+      "origin": 1961,
+      "population": 9352,
+      "income": 0.941218,
+      "literacy": 76.5402,
+      "NAIN": 0.839704,
+      "NACH": 0.886146,
+      "prefeituraNAIN": 1.05,
+      "prefeituraNACH": 1.14,
+      "camaraNAIN": 1.01,
+      "camaraNACH": 1.14,
+      "forumNAIN": "***",
+      "forumNACH": "***"
+    },
+    {
+      "city": "Marcação",
+      "origin": 1994,
+      "population": 9634,
+      "income": 0.819691,
+      "literacy": 74.1441,
+      "NAIN": 0.339713,
+      "NACH": 0.910519,
+      "prefeituraNAIN": 1.04,
+      "prefeituraNACH": 1.3,
+      "camaraNAIN": 0.82,
+      "camaraNACH": 0.91,
+      "forumNAIN": "***",
+      "forumNACH": "***"
+    },
+    {
+      "city": "Nova Floresta",
+      "origin": 1959,
+      "population": 9799,
+      "income": 0.967043,
+      "literacy": 79.0026,
+      "NAIN": 1.6876,
+      "NACH": 1.03208,
+      "prefeituraNAIN": 1.71,
+      "prefeituraNACH": 1.06,
+      "camaraNAIN": 1.85,
+      "camaraNACH": 1.23,
+      "forumNAIN": "***",
+      "forumNACH": "***"
+    },
+    {
+      "city": "Pirpirituba",
+      "origin": 1953,
+      "population": 9358,
+      "income": 1.06303,
+      "literacy": 77.9344,
+      "NAIN": 0.831907,
+      "NACH": 0.883883,
+      "prefeituraNAIN": 0.91,
+      "prefeituraNACH": 0.76,
+      "camaraNAIN": 0.94,
+      "camaraNACH": 1.03,
+      "forumNAIN": "***",
+      "forumNACH": "***"
+    },
+    {
+      "city": "Umbuzeiro",
+      "origin": 1938,
+      "population": 9248,
+      "income": 1.04001,
+      "literacy": 75.0065,
+      "NAIN": 0.797285,
+      "NACH": 0.82961,
+      "prefeituraNAIN": 0.82,
+      "prefeituraNACH": 0.85,
+      "camaraNAIN": 0.85,
+      "camaraNACH": 0.9,
+      "forumNAIN": 0.65,
+      "forumNACH": 0.62
+    }
+  ],
+  "authorPhoto": "images/comece-foto-da-autora.png",
+  "flowchart": "images/mapa-fluxograma-metodologico-e-analise-asa.png",
+  "bio": "Arquiteta e Urbanista, pesquisadora e doutoranda em Arquitetura e Urbanismo pela Universidade Federal da Paraíba (PPGAU-UFPB), bolsista CAPES. Nasceu em São Paulo, foi criada em Campina Grande, na Paraíba, e atualmente reside em Brasília, Distrito Federal.\n\nÉ mestra pelo Programa de Pós-Graduação em Desenvolvimento Urbano e Regional da Universidade Estadual da Paraíba (UEPB), como bolsista CNPq (2020–2022), e bacharela em Arquitetura e Urbanismo pela UNIFACISA (2014–2019).\n\nÉ autora do livro Relações de Urbanidade em Habitação de Interesse Social na cidade de Campina Grande, Paraíba, publicado pela Editora Dialética (São Paulo, 2022). Foi pesquisadora integrante do Observatório das Metrópoles, Núcleo Paraíba e, atualmente, integra o grupo de pesquisa modAU – Modelagem Digital em Arquitetura e Urbanismo, da UFPB, sob orientação da Professora Doutora Lucy Donegan.\n\nEm sua trajetória profissional, atuou como docente substituta do Magistério Superior na Universidade Federal de Campina Grande (UFCG), nos cursos de Engenharia, e como docente no curso de Arquitetura e Urbanismo do Centro Universitário UNIFIP.\n\nAo longo de sua formação, buscou aprofundar os estudos sobre configuração espacial, morfologia urbana e relações socioespaciais por meio de disciplinas cursadas em diferentes programas e instituições. Na Pós-Graduação da Faculdade de Arquitetura e Urbanismo da UnB (FAU/UnB), cursou disciplinas de Evolução Urbana, Desenho Urbano e Organização Social, sob orientação do Professor Doutor Valério Medeiros. Na Universidade Federal do Rio Grande do Norte (UFRN), cursou a disciplina Seminário Temático II, na qual iniciou seus estudos sobre a teoria da Sintaxe Espacial, sob orientação da Professora Doutora Edja Trigueiro.\n\nTambém cursou a disciplina Espaço, Poder e Arquitetura dos Parlamentos, oferecida pelo CEFOR – Centro de Formação, Treinamento e Aperfeiçoamento, no âmbito do Mestrado Profissional em Poder Legislativo da Câmara dos Deputados, sob orientação dos Professores Doutores Valério Medeiros e Daniela Martins.\n\nAtualmente, desenvolve pesquisa de doutorado sobre a configuração socioespacial, a partir de uma abordagem diacrônica, em favelas urbanizadas pelo Programa de Aceleração do Crescimento (PAC), na modalidade Urbanização de Assentamentos Precários (UAP), em municípios do Nordeste brasileiro. A investigação articula dimensões configuracionais e sociodemográficas, buscando compreender as transformações da estrutura urbana e suas relações com as dinâmicas socioespaciais.\n\nTem especial interesse pelo geoprocessamento, pela geoinformação e pelas possibilidades de integração entre dados espaciais, estatísticos e ferramentas de análise urbana. É entusiasta da programação e da análise de dados aplicadas aos estudos urbanos, especialmente da utilização de tecnologias digitais para organizar, interpretar, visualizar e compartilhar informações territoriais de maneira didática, acessível e interativa.\n\nCompartilha suas leituras, estudos e rotina de pesquisa no Instagram @arquiteturaeleitura, perfil criado em 2018.\n\nÁreas de interesse e atuação: Arquitetura e Urbanismo; Planejamento e Gestão Urbana; Habitação de Interesse Social; Desenvolvimento Urbano e Regional; Morfologia Urbana; Sintaxe Espacial; Configuração Socioespacial; Vitalidade Urbana; Geoprocessamento e Geoinformação; Urbanização de Favelas; Mobilidade Urbana; Análise Espacial e Análise de Dados.\n\nContatos:\n\nInstagram: @arquiteturaeleitura\n\nE-mail: anaarquiteta.pb@gmail.com",
+  "research": "A pesquisa investiga as relações entre configuração espacial, características sociodemográficas e localização dos equipamentos institucionais em oito cidades de pequeno porte da Paraíba: Água Branca, Baía da Traição, Juru, Marcação, Nova Floresta, Cachoeira dos Índios, Pirpirituba e Umbuzeiro. O estudo busca compreender como a organização da rede viária se relaciona com a acessibilidade configuracional e a inserção urbana das sedes dos poderes Executivo, Legislativo e Judiciário, considerando também indicadores de renda e alfabetização da população.\n\nABORDAGEM METODOLÓGICA\n\nA investigação utiliza a Sintaxe Espacial, por meio da Análise Segmentar Angular (ASA), aplicada a modelos de rede viária representados por Road Centre Lines (RCL), que correspondem às linhas centrais das vias. São analisados os indicadores de integração angular (NAIN) e escolha angular (NACH), que permitem investigar, respectivamente, a proximidade configuracional e o potencial de atravessamento dos segmentos viários. A esses dados são integradas informações sociodemográficas provenientes do IBGE, especialmente renda e alfabetização, utilizando ferramentas de geoprocessamento, programação e análise espacial, como QGIS, Python/OSMnx e DepthmapX.\n\nO GEOPORTAL\n\nO Geoportal é um desdobramento da pesquisa, desenvolvido para reunir, organizar, visualizar e compartilhar publicamente as informações produzidas. A plataforma integra bases cartográficas, redes viárias, indicadores configuracionais e dados sociodemográficos em um ambiente interativo de consulta e exploração territorial. Seu propósito é ampliar o acesso à informação geográfica, facilitar a comparação entre cidades e contribuir para a divulgação científica, a democratização dos dados e o desenvolvimento de novas pesquisas sobre a organização do espaço urbano.",
+  "articles": [
+    {
+      "name": "1 jones2009",
+      "file": "articles/1_jones2009.pdf"
+    },
+    {
+      "name": "2 kerr2016",
+      "file": "articles/2_kerr2016.pdf"
+    },
+    {
+      "name": "3 gonzales2022",
+      "file": "articles/3_gonzales2022.pdf"
+    },
+    {
+      "name": "4 teerds2022",
+      "file": "articles/4_teerds2022.pdf"
+    },
+    {
+      "name": "5 leclercqPojani2021",
+      "file": "articles/5_leclercqPojani2021.pdf"
+    },
+    {
+      "name": "david milne architecture politics public realm",
+      "file": "articles/david_milne_architecture_politics_public_realm.pdf"
+    },
+    {
+      "name": "A construção de um campo de pesquisa: a produção de investigadores brasileiros na Sintaxe Espacial — Lyvia Fialho Soares de Moraes e Valério Augusto Soares de Medeiros (2026)",
+      "file": "articles/moraes_soares_medeiros_2026.pdf"
+    },
+    {
+      "name": "Tuning in: Investigating OSMnx RCL model preparation methods for Angular Segment Analysis — Lucy Donegan e Felipe Tavares (2022)",
+      "file": "articles/donegan_tavares_2022_tuning_osmnx.pdf"
+    },
+    {
+      "name": "Under and over: location, uses and discontinuities in a centrally located neighbourhood in João Pessoa city reflecting current urban planning effects — Lucy Donegan, José Augusto Ribeiro da Silveira e Geovany Jessé Alexandre da Silva (2019)",
+      "file": "articles/donegan_silveira_silva_2019.pdf"
+    },
+    {
+      "name": "Multi-dimensional urban segregation in João Pessoa, a coastal Brazilian northeastern city — Lucy Donegan e Felipe Tavares (2024)",
+      "file": "articles/donegan_tavares_2024_multidimensional_segregation.pdf"
+    },
+    {
+      "name": "O morar em favelas urbanizadas: análise de mudanças dos traçados viários com a urbanização de favelas do Nordeste brasileiro — Ana Aparecida Almeida de Souza e Lucy Donegan (2026)",
+      "file": "articles/souza_donegan_2026_morar_favelas_urbanizadas.pdf"
+    }
+  ],
+  "reviewImages": [
+    {
+      "name": "Infográfico Colorido sobre Choice de Rotas",
+      "url": "review/Infográfico Colorido sobre Choice de Rotas.png"
+    },
+    {
+      "name": "Infográfico de Integração Global Viária",
+      "url": "review/Infográfico de Integração Global Viária.png"
+    },
+    {
+      "name": "Infográfico de Integração Local",
+      "url": "review/Infográfico de Integração Local.png"
+    },
+    {
+      "name": "Infográfico de Lote, Terreno e Gleba",
+      "url": "review/Infográfico de Lote, Terreno e Gleba.png"
+    },
+    {
+      "name": "Infográfico de Sinergia e Inteligibilidade",
+      "url": "review/Infográfico de Sinergia e Inteligibilidade.png"
+    },
+    {
+      "name": "Infográfico sobre segregação socioespacial",
+      "url": "review/Infográfico sobre segregação socioespacial.png"
+    },
+    {
+      "name": "Infográfico sobre Urbanidade五分彩",
+      "url": "review/Infográfico sobre Urbanidade五分彩.png"
+    },
+    {
+      "name": "Infográfico_ Configuração Espacial Urbana",
+      "url": "review/Infográfico_ Configuração Espacial Urbana.png"
+    },
+    {
+      "name": "Infográfico_ Prefeitura, Câmara e Fórum",
+      "url": "review/Infográfico_ Prefeitura, Câmara e Fórum.png"
+    },
+    {
+      "name": "Mapa Axial e Segmentos Viários",
+      "url": "review/Mapa Axial e Segmentos Viários.png"
+    },
+    {
+      "name": "Movimento natural e sintaxe espacial",
+      "url": "review/Movimento natural e sintaxe espacial.png"
+    },
+    {
+      "name": "Município e cidade em síntese",
+      "url": "review/Município e cidade em síntese.png"
+    },
+    {
+      "name": "Topologia e Grafos na Sintaxe Espacial",
+      "url": "review/Topologia e Grafos na Sintaxe Espacial.png"
+    }
+  ]
+}

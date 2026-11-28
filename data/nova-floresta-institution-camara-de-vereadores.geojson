@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "Camara",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": null }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ -36.205317319309835, -6.455086973296863 ], [ -36.205304718447593, -6.45499036668635 ], [ -36.205251314793337, -6.454997567179059 ], [ -36.205262715573454, -6.455092973707454 ], [ -36.205317319309835, -6.455086973296863 ] ] ] ] } }
+]
+}
