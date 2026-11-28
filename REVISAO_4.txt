@@ -1,0 +1,11 @@
+GEOPORTAL EPAP — REVISÃO 4
+
+Ajustes:
+- Reforço da leitura das camadas de renda: fallback do campo RENDA_SM e V06004, destaque da camada no topo e enquadramento automático da extensão dos setores.
+- Tabela ASA com rolagem horizontal e vertical, largura mínima integral e primeira coluna fixa.
+- Textos de apresentação e pesquisa com palavras-chave destacadas por cor.
+- Subtítulos de pesquisa destacados: ABORDAGEM METODOLÓGICA e O GEOPORTAL.
+- Textura decorativa de rede viária derivada da camada RCL aplicada ao painel de apresentação e ao painel de pesquisa.
+- Logomarca inserida ao lado do título principal em destaque.
+
+Iniciar pelo arquivo iniciar-windows.cmd e acessar http://127.0.0.1:8080.

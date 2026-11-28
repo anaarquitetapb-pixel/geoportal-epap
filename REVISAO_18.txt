@@ -1,0 +1,4 @@
+GeoPortal EPAP — Revisão 18
+Adicionada à aba Gráficos a opção “Comparação por prédio”, com gráficos simultâneos de NAIN e NACH para Cidade, Prefeitura, Câmara e Fórum, por município.
+Mantido o modo anterior de comparação entre municípios e os controles de seleção de municípios.
+Fonte dos valores: Tabela de dados gerais.xlsx enviada em 28/11/2026. Valores ausentes identificados como *** não são representados.

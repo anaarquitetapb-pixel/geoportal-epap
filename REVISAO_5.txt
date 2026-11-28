@@ -1,0 +1,13 @@
+GEO PORTAL EPAP — REVISÃO 5
+
+Ajustes desta revisão:
+1. Logomarca circular ampliada e posicionada à direita do título principal.
+2. Fotografia da autora ampliada; texto biográfico organizado com subtítulos para formação acadêmica, pesquisa/publicações/atuação, formação complementar, pesquisa atual e áreas de interesse.
+3. Plano de fundo com textura de rede viária mantido nas áreas de apresentação e pesquisa.
+4. Gráficos comparativos convertidos para gráficos em linhas, mantendo os indicadores e municípios selecionáveis.
+5. Camadas de renda revisadas nos oito municípios; polígonos com maior opacidade e contorno discreto para melhorar a leitura.
+6. Ícone de aproximação passa a ativar a camada caso esteja desligada, trazê-la para frente e enquadrar a extensão dos dados após atualizar o tamanho do mapa.
+7. Incluído controle para gerar mapas temáticos a partir de campos numéricos da tabela de atributos de cada camada. O usuário escolhe o campo e o portal aplica classificação quantílica em cinco classes com a paleta Spectral usada no portal.
+
+Para iniciar no Windows: executar iniciar-windows.cmd e abrir http://127.0.0.1:8080.
+Requer Node.js 22 ou superior.

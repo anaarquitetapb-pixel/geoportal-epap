@@ -1,0 +1,13 @@
+REVISÃO 20 — FICHA MUNICIPAL A4 RETRATO
+
+A ficha municipal foi redesenhada para seguir a referência visual enviada:
+- formato de impressão A4, orientação retrato;
+- cabeçalho institucional com a logo do GeoPortal EPAP;
+- identificação municipal e população;
+- mapa temático NAIN sobre a rede viária RCL, com legenda por classes e marcadores dos equipamentos institucionais disponíveis;
+- tabela de NAIN e NACH da cidade, Prefeitura, Câmara e Fórum, respeitando valores ausentes;
+- fotografias dos equipamentos disponíveis e coordenadas extraídas das camadas;
+- gráficos de NAIN por unidade, renda, alfabetização e população;
+- síntese, metodologia e fontes.
+
+A geração permanece na aba Etapas Metodológicas. O botão Imprimir / Salvar em PDF abre a janela de impressão do navegador. Selecionar papel A4 e orientação retrato; ativar gráficos de plano de fundo para preservar as cores.

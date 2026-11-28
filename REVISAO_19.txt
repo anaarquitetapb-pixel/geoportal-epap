@@ -1,0 +1,6 @@
+REVISÃO 19 — FICHAS MUNICIPAIS
+- Inclusão, na aba Etapas Metodológicas, do gerador de fichas municipais individuais.
+- Seleção entre os oito municípios do estudo.
+- Ficha-síntese com mapa da rede viária/RCL e camadas ASA e institucionais, indicadores NAIN/NACH da cidade e dos equipamentos, dados de renda, alfabetização e população, imagens dos equipamentos e síntese metodológica.
+- Botão de impressão com opção do navegador para salvar em PDF; configuração A4 em orientação paisagem.
+- Mantida a estrutura e as funcionalidades anteriores da Revisão 18.

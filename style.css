@@ -279,3 +279,22 @@ body.modal-open{overflow:hidden}
 .access-link{align-self:flex-start;margin-top:auto;padding-top:13px;color:#b85e3e;font-size:12px;font-weight:800;text-decoration:none}
 .access-link:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.access-page{padding:24px 16px}.access-grid{grid-template-columns:1fr}.access-card{padding:16px}}
+
+/* Revisão 18 — comparação simultânea dos indicadores por prédio */
+#chartControls .control-block select{max-width:100%;width:100%;margin-top:8px;padding:9px 11px;border:1px solid #cbd5da;border-radius:7px;background:#fff;color:#193749;font:inherit}
+.building-legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 14px;font-size:.9rem;color:#405762}
+.building-legend-item{display:inline-flex;align-items:center;gap:6px}
+.building-legend-item i{display:inline-block;width:11px;height:11px;border-radius:2px}
+.building-chart-card .line-chart-wrap{overflow-x:auto}
+.building-chart-card svg{width:100%;min-width:680px;height:auto}
+
+/* Fichas municipais */
+.fact-sheet-tool{margin:26px 0;padding:22px;border:1px solid #cbd9d8;border-radius:14px;background:linear-gradient(135deg,#f4f8f7,#fff);box-shadow:0 4px 16px rgba(16,47,67,.07)}
+.fact-sheet-tool h2{color:#123f4b;margin:0 0 8px;font-size:1.35rem}
+.fact-sheet-tool p{max-width:850px;line-height:1.6}
+.fact-sheet-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
+.fact-sheet-controls label{font-weight:700;color:#173f4b}
+.fact-sheet-controls select{min-width:220px;padding:11px 13px;border:1px solid #aabfbe;border-radius:8px;background:white;font:inherit}
+.fact-sheet-controls button{padding:12px 18px;border:0;border-radius:8px;background:#14515c;color:white;font-weight:700;cursor:pointer}
+.fact-sheet-controls button:hover{background:#0d3944}
+.fact-sheet-tool small{color:#52666b}

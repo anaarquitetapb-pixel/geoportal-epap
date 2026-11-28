@@ -1,0 +1,6 @@
+AJUSTE VISUAL — CAMADAS NAIN E NACH
+
+- Espessura dos segmentos ampliada para 2,8 px para melhorar a leitura cartográfica.
+- Ao ativar NAIN ou NACH, a camada é trazida para frente.
+- Se o mapa estiver em escala muito distante, o enquadramento aproxima automaticamente a extensão da rede (até zoom 14).
+- NAIN e NACH compartilham a mesma geometria de segmentos; para comparar as classes sem sobreposição, recomenda-se deixar uma das duas camadas ativa por vez.

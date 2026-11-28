@@ -1,0 +1,24 @@
+GeoPortal EPAP — revisão 2
+
+Alterações:
+- Apresentação da autora e da pesquisa em painéis recolhidos, abertos por clique.
+- Título principal em destaque.
+- Inclusão da malha municipal da Paraíba (IBGE, 2025), com controle liga/desliga.
+- Camadas agrupadas por município e por tipo de informação.
+- Botão de aproximação ao lado de cada município.
+- Correção do sistema de coordenadas das redes NAIN, NACH e RCL para longitude/latitude, para visualização no Leaflet.
+- Simbologia NAIN/NACH em Spectral invertido, 5 classes por quantis.
+- Legendas com valores numéricos por classe.
+- Navegação superior com ícones e troca imediata de páginas.
+- Inclusão dos seis PDFs enviados na seção Artigos.
+- Tabelas de atributos NAIN/NACH por município na seção ASA.
+- Opção de fundo preto no mapa.
+- Uma cor distinta para cada indicador nos gráficos comparativos.
+- Comentários permanecem fora desta versão.
+
+Execução no Windows:
+1. Extraia a pasta GeoPortal_EPAP_Reorganizado.
+2. Abra standalone/iniciar-windows.cmd.
+3. Acesse http://127.0.0.1:8080
+
+Requer Node.js 22 ou superior.

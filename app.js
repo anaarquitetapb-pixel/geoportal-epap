@@ -8,7 +8,7 @@ const blue=['#eff3ff','#c6dbef','#9ecae1','#4292c6','#084594'];
 const chartColors={NAIN:'#247ba0',NACH:'#e07a32',income:'#d94f8b',literacy:'#3a9d8f',population:'#8064a2'};
 async function init(){
  data=await (await fetch('data/catalog.json')).json();cities=data.cities;layers=data.layers;indicatorRows=data.indicators;
- renderStart();renderNav();renderTables();renderGallery();renderReview();renderArticles();renderAccess();renderMethods();setupMap();setupCharts();setupASA();setupImageModal();
+ renderStart();renderNav();renderTables();renderReview();renderArticles();renderAccess();renderMethods();setupMap();setupCharts();setupASA();setupImageModal();
 }
 function emphasizeKeywords(text){
  const terms=['Sintaxe Espacial','Análise Segmentar Angular','ASA','Road Centre Lines','RCL','NAIN','NACH','configuração espacial','morfologia urbana','dados sociodemográficos','geoprocessamento','geoinformação','QGIS','Python/OSMnx','DepthmapX','IBGE','Geoportal','equipamentos institucionais','renda','alfabetização'];
@@ -84,7 +84,56 @@ function renderAccess(){
 function renderArticles(){
  $('articleGrid').innerHTML=(data.articles||[]).map(a=>`<article class="article-card"><span class="article-icon">PDF</span><div><strong>${a.name}</strong><small>Documento em PDF</small><div class="article-actions"><a href="${a.file}" target="_blank" rel="noopener">Abrir documento ↗</a><a href="${a.file}" download>↓ Baixar PDF</a></div></div></article>`).join('');
 }
-function renderMethods(){if(data.flowchart)$('flowchart').src=data.flowchart;}
+function renderMethods(){
+ if(data.flowchart)$('flowchart').src=data.flowchart;
+ const sel=$('factSheetCity');
+ if(sel){sel.innerHTML=cities.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');$('generateFactSheet').onclick=()=>generateMunicipalFactSheet(sel.value);}
+}
+function generateMunicipalFactSheet(cityId){
+ const city=cities.find(c=>c.id===cityId),r=indicatorRows.find(x=>norm(x.city)===norm(city?.name));
+ if(!city||!r)return;
+ const cityLayers=layers.filter(l=>l.city===cityId);
+ const findLayer=type=>cityLayers.find(l=>l.type===type);
+ const roads=findLayer('roads'),nain=findLayer('nain'),municipality=findLayer('municipality');
+ const institutionLayers=cityLayers.filter(l=>l.type==='institution');
+ const photos=data.images.filter(im=>im.kind==='institution'&&norm(im.city)===norm(city.name));
+ const fmtVal=(v,d=2)=>v==null||v===''||v==='***'?'Não disponível':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
+ const rows=[['Cidade',r.NAIN,r.NACH],['Prefeitura',r.prefeituraNAIN,r.prefeituraNACH],['Câmara',r.camaraNAIN,r.camaraNACH],['Fórum',r.forumNAIN,r.forumNACH]];
+ const available=rows.slice(1).filter(x=>x[1]!=null&&x[1]!==''&&x[1]!=='***'||x[2]!=null&&x[2]!==''&&x[2]!=='***');
+ const icons={city:'⌂',pin:'●',population:'♟',income:'▤',literacy:'▱',prefeitura:'▥',camara:'▤',forum:'⚖'};
+ const photoCards=photos.map(im=>{const nm=im.name.split('·').slice(1).join('·').trim();return `<figure class="photo"><img src="${im.url}" alt="${im.name}"><figcaption>${nm}</figcaption></figure>`}).join('');
+ const markerRows= institutionLayers.map(l=>({id:l.id,name:l.name.replace(/^.*?·\s*/,''),url:l.url}));
+ const legend=['≤ 0,40','0,41 – 0,60','0,61 – 0,80','0,81 – 1,00','≥ 1,01'];
+ const chartBar=(label,value,max,color,suffix='')=>{const n=(value==null||value===''||value==='***')?null:Number(value);const pct=n==null?0:Math.max(0,Math.min(100,n/max*100));return `<div class="barrow"><div class="barlabel">${label}</div><div class="track"><i style="width:${pct}%;background:${color}"></i></div><b>${n==null?'—':fmtVal(n,2)+suffix}</b></div>`};
+ const logoUrl=new URL('logo.png',location.href).href;
+ const mapConfig={roads:roads?.url||null,nain:nain?.url||null,municipality:municipality?.url||null,institutions:institutionLayers.map(l=>({name:l.name.replace(/^.*?·\s*/,''),url:l.url}))};
+ const mapPage=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ficha Municipal – ${city.name} – PB</title><link rel="stylesheet" href="${new URL('vendor/leaflet.css',location.href).href}"><style>
+ *{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#102f43;margin:0;background:#eef1ef}.sheet{width:210mm;min-height:297mm;margin:10px auto;background:#fff;padding:5mm;box-shadow:0 2px 12px #0002}.head{height:16mm;background:#073e4b;color:#fff;padding:3mm 5mm;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}.brand{display:flex;align-items:center;gap:3mm}.brand img{display:block;width:13mm;height:13mm;object-fit:contain}.brand h1{font-size:17px;margin:0;font-weight:800}.brand h1 span{color:#e8a34a}.brand small{display:block;font-size:9px;margin-top:2px}.headtag{font-size:12px;font-weight:bold;line-height:1.25;border-left:1px solid #fff;padding-left:5mm}.subhead{height:14mm;background:#f8f7f2;display:flex;align-items:center;justify-content:space-between;padding:2mm 5mm;border-bottom:1px solid #e5e4df}.subhead h2{font-size:19px;margin:0;color:#0b3444}.subinfo{display:flex;gap:4mm;align-items:center;font-size:10px}.subinfo strong{font-size:13px}.layout{display:grid;grid-template-columns:1.18fr .92fr;gap:2mm;margin-top:2mm}.panel{border:1px solid #d8dfdd;border-radius:2mm;overflow:hidden;background:#fff;box-shadow:0 1px 2px #0001;margin-bottom:1.5mm}.panel h3{margin:0;background:#07505b;color:#fff;padding:1.5mm 2mm;font-size:9px;display:flex;align-items:center;gap:2mm}.ico{font-size:15px;color:#f0b45f}.pad{padding:1.5mm}.mapbox{height:76mm;width:100%;background:#e7e8df}.maplegend{display:flex;flex-wrap:wrap;gap:.5mm 2mm;padding:1mm;background:#fff;font-size:6.5px}.swatch{display:inline-block;width:8px;height:8px;margin-right:3px;border-radius:1px}.mapnote{font-size:6.5px;color:#53656b;padding:.5mm 1mm}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.metric{background:#e8eeee;border-radius:1.5mm;padding:1.8mm;min-height:13mm}.metric b{display:block;font-size:9px}.metric strong{display:block;font-size:18px;margin-top:1mm;color:#074353}.metric small{font-size:8px;color:#52656b}.chartarea{padding:1mm 2mm}.charttitle{font-weight:bold;font-size:10px;margin:1mm 0 2mm}.barrow{display:grid;grid-template-columns:22mm 1fr 14mm;align-items:center;gap:1mm;margin:1mm 0;font-size:7px}.barlabel{font-weight:bold}.track{height:2.8mm;background:#edf0ef;border-radius:2mm;overflow:hidden}.track i{height:100%;display:block;border-radius:2mm}.barrow b{text-align:right;font-size:8px}.table{width:100%;border-collapse:collapse;font-size:8px}.table th,.table td{padding:.9mm .7mm;border:1px solid #dce2e0;text-align:center}.table th{background:#e6eeee}.table td:first-child{text-align:left;font-weight:bold}.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:1mm;margin-top:1mm}.photo{margin:0;border:1px solid #e0e3e1;padding:1mm}.photo img{width:100%;height:24mm;object-fit:cover}.photo figcaption{text-align:center;font-size:8px;font-weight:bold;padding:1mm}.socio .metric strong{font-size:14px}.synthesis{font-size:7.5px;line-height:1.25}.method{font-size:7px;line-height:1.25}.foot{font-size:6.5px;color:#58676d;border-top:1px solid #ddd;margin-top:1mm;padding-top:1mm;display:flex;justify-content:space-between}.actions{text-align:right;margin:0 0 2mm}.actions button{background:#07505b;color:white;border:0;padding:8px 13px;border-radius:5px;font-weight:bold;cursor:pointer}
+ @media screen and (max-width:800px){.sheet{width:100%;margin:0;padding:10px}.layout{grid-template-columns:1fr}.mapbox{height:340px}}
+ @media print{@page{size:A4 portrait;margin:3mm}html,body{width:204mm;height:291mm;background:#fff;margin:0}.sheet{width:204mm;height:291mm;min-height:0;margin:0;padding:2mm;box-shadow:none;overflow:hidden}.actions{display:none}.head{height:13mm}.subhead{height:12mm}.layout{gap:1.5mm;margin-top:1.5mm;grid-template-columns:1.18fr .92fr}.panel{margin-bottom:1.2mm;break-inside:avoid;page-break-inside:avoid}.panel,.metric,.photo{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.head,.panel h3,.metric,.subhead,.table th,.track{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mapbox{height:69mm}.photos{gap:1mm}.photo img{height:21mm}.foot{margin-top:.5mm;padding-top:.5mm}.leaflet-control-attribution{display:none}}
+ </style></head><body><main class="sheet"><div class="actions"><button onclick="window.print()">▣ Imprimir / Salvar em PDF</button></div>
+ <header class="head"><div class="brand"><img src="${logoUrl}" alt="Logo GeoPortal EPAP"><div><h1>GeoPortal <span>EPAP</span></h1><small>Espaço e Poder: Arquitetura dos Parlamentos</small></div></div><div class="headtag">Ficha Municipal<br>Estudo de Caso</div></header>
+ <section class="subhead"><h2>${city.name} – PB</h2><div class="subinfo"><span>⌖ Paraíba · Brasil</span><span>♟ População<br><strong>${fmtVal(r.population,0)} hab.</strong></span></div></section>
+ <div class="layout"><section>
+ <div class="panel"><h3><span class="ico">▱</span> Rede viária e integração configuracional (NAIN)</h3><div class="mapbox" id="factMap"></div><div class="maplegend" id="factLegend"><b>NAIN:</b>${legend.map((x,i)=>`<span><i class="swatch" style="background:${['#2b83ba','#abdda4','#ffffbf','#fdae61','#d7191c'][i]}"></i>${x}</span>`).join('')}<br><b>Equipamentos:</b>${markerRows.map((x,i)=>`<span><i class="swatch" style="background:${['#07505b','#d69a31','#9c3155'][i%3]}"></i>${x.name}</span>`).join('')}</div><div class="mapnote">Camada temática NAIN sobre a rede RCL; marcadores indicam a localização dos equipamentos institucionais com geometria disponível.</div></div>
+ <div class="panel"><h3><span class="ico">▥</span> Equipamentos institucionais e posição na rede</h3><div class="pad"><table class="table"><thead><tr><th>Equipamento</th><th>NAIN</th><th>NACH</th><th>Coordenadas</th></tr></thead><tbody>${rows.slice(1).map((x,i)=>`<tr><td>${x[0]}</td><td>${fmtVal(x[1])}</td><td>${fmtVal(x[2])}</td><td id="coord${i}">—</td></tr>`).join('')}</tbody></table><div class="photos">${photoCards}</div></div></div>
+ </section><section>
+ <div class="panel"><h3><span class="ico">▮</span> Indicadores configuracionais (ASA)</h3><div class="pad metrics"><div class="metric"><b>NAIN · Integração</b><strong>${fmtVal(r.NAIN)}</strong></div><div class="metric"><b>NACH · Escolha</b><strong>${fmtVal(r.NACH)}</strong></div></div><div class="chartarea"><div class="charttitle">Comparação dos valores por prédio</div><table class="table"><thead><tr><th>Unidade</th><th>NAIN</th><th>NACH</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${fmtVal(x[1])}</td><td>${fmtVal(x[2])}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="panel"><h3><span class="ico">▥</span> Indicadores sociodemográficos</h3><div class="chartarea"><div class="charttitle">NAIN por unidade e indicadores sociodemográficos</div>${chartBar('Cidade · NAIN',r.NAIN,1.5,'#247ba0')}${chartBar('Prefeitura · NAIN',r.prefeituraNAIN,1.5,'#07505b')}${chartBar('Câmara · NAIN',r.camaraNAIN,1.5,'#d69a31')}${chartBar('Fórum · NAIN',r.forumNAIN,1.5,'#9c3155')}${chartBar('Renda (SM)',r.income,2,'#d69a31',' SM')}${chartBar('Alfabetização',r.literacy,100,'#3a9d8f','%')}${chartBar('População',r.population,Math.max(12000,Number(r.population)||0),'#8064a2',' hab.')}</div><div class="pad metrics socio"><div class="metric"><b>População · estimativa 2026</b><strong>${fmtVal(r.population,0)}</strong><small>habitantes</small></div><div class="metric"><b>Renda média domiciliar per capita</b><strong>${fmtVal(r.income,3)} SM</strong><small>IBGE · Censo 2022</small></div><div class="metric"><b>Taxa de alfabetização</b><strong>${fmtVal(r.literacy,1)}%</strong><small>15 anos ou mais · IBGE 2022</small></div><div class="metric"><b>Emancipação política</b><strong>${fmtVal(r.origin,0)}</strong><small>ano</small></div></div></div>
+ <div class="panel"><h3><span class="ico">ⓘ</span> Síntese</h3><div class="pad synthesis">A ficha sintetiza a configuração da rede viária urbana, a integração NAIN, a escolha NACH, a localização dos equipamentos institucionais e os indicadores sociodemográficos do município, conforme as bases e os dados disponíveis no GeoPortal EPAP.</div></div>
+
+ </section></div><div class="panel"><h3><span class="ico">⚙</span> Metodologia e fontes</h3><div class="pad method"><b>Representação da rede:</b> Road Centre Lines (RCL)<br><b>Análise:</b> Análise Segmentar Angular (ASA)<br><b>Indicadores:</b> NAIN (integração) e NACH (escolha)<br><b>Base viária:</b> OpenStreetMap<br><b>Dados sociodemográficos:</b> IBGE · Censo 2022 e estimativa 2026<br><b>Recorte:</b> área urbana da sede municipal</div></div><div class="foot"><span>GeoPortal <b>EPAP</b> · Espaço e Poder: Arquitetura dos Parlamentos</span><span>Ficha municipal · ${city.name} – PB</span></div></main>
+ <script src="${new URL('vendor/leaflet.js',location.href).href}"></script><script>
+ const m=L.map('factMap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false,maxZoom:19});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+ const cfg=${JSON.stringify(mapConfig)};const colors=['#07505b','#d69a31','#9c3155'];let bounds=[],focusBounds=null,roadBounds=null;
+ const palette=['#2b83ba','#abdda4','#ffffbf','#fdae61','#d7191c'];
+ function quantile(values,p){if(!values.length)return 0;const h=(values.length-1)*p,a=Math.floor(h),b=Math.ceil(h);return values[a]+(values[b]-values[a])*(h-a);}
+ function colorFor(v,breaks){let ix=breaks.findIndex(x=>v<=x);if(ix<0)ix=4;return palette[ix];}
+ async function addGeo(url,kind,index){if(!url)return;try{const gj=await(await fetch(url)).json();const breaks=(gj.features||[]).map(f=>Number(f.properties?.NAIN)).filter(Number.isFinite).sort((a,b)=>a-b);const q=[.2,.4,.6,.8,1].map(p=>quantile(breaks,p));if(kind==='nain'){const ranges=breaks.length?['≤ '+q[0].toFixed(2),...q.slice(1).map((v,i)=>q[i].toFixed(2)+' – '+v.toFixed(2))]:['Sem valores'];const lg=document.getElementById('factLegend');if(lg){const eq=cfg.institutions.map((x,i)=>'<span><i class="swatch" style="background:'+colors[i%3]+'"></i>'+x.name+'</span>').join('');lg.innerHTML='<b>NAIN:</b>'+ranges.map((x,i)=>'<span><i class="swatch" style="background:'+palette[i]+'"></i>'+x+'</span>').join('')+'<br><b>Equipamentos:</b>'+eq;}}const lyr=L.geoJSON(gj,{style:f=>kind==='nain'?{color:colorFor(Number(f.properties?.NAIN),q),weight:3.2,opacity:1,lineCap:'round',lineJoin:'round'}:kind==='roads'?{color:'#fff',weight:.65,opacity:.88}:{color:colors[index%3],weight:1.5,fillColor:colors[index%3],fillOpacity:.95},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:9,weight:2,color:'#fff',fillColor:colors[index%3],fillOpacity:1}) ,onEachFeature:(f,l)=>{if(kind==='institution')l.bindTooltip(cfg.institutions[index]?.name||'Equipamento institucional')}}).addTo(m);if(lyr.getBounds().isValid()){bounds.push(lyr.getBounds());if(kind==='nain')focusBounds=lyr.getBounds();if(kind==='roads')roadBounds=lyr.getBounds();if(kind==='institution'){const c=lyr.getBounds().getCenter();const el=document.getElementById('coord'+index);if(el)el.textContent=c.lat.toFixed(5)+'°, '+c.lng.toFixed(5)+'°';}}}catch(e){console.warn('Camada não carregada',url,e)}}
+ Promise.all([addGeo(cfg.nain,'nain',0),...cfg.institutions.map((x,i)=>addGeo(x.url,'institution',i))]).then(()=>{const focus=focusBounds||roadBounds||(bounds.length?bounds[0]:null);if(focus&&focus.isValid()){m.fitBounds(focus.pad(.015),{maxZoom:18,padding:[2,2]});}else m.setView([-7.2,-36.6],14);setTimeout(()=>m.invalidateSize(),300)});
+ </script></body></html>`;
+ const w=window.open('','_blank');if(!w){alert('Permita a abertura de pop-ups para gerar a ficha municipal.');return;}w.document.open();w.document.write(mapPage);w.document.close();
+}
 function setupMap(){
  map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([-7.2,-36.6],7);
  L.control.scale({imperial:false}).addTo(map);
@@ -229,15 +278,18 @@ function updateLegend(){
   return `<div class="legend-item"><strong>${l.cityName} · ${l.thematicField||l.name}</strong>${rows}<small>Quantil · 5 classes${l.thematicField?' · Spectral invertido':''}</small></div>`;
  }).join('');
 }
+
 function setupCharts(){
  const metrics=[['NAIN','NAIN · Integração'],['NACH','NACH · Escolha'],['income','Renda média'],['literacy','Alfabetização'],['population','População']];
- $('chartControls').innerHTML='<div class="control-block"><b>Indicadores</b><div>'+metrics.map(([k,n])=>`<label><input type="checkbox" data-metric="${k}" checked> ${n}</label>`).join('')+'</div></div><div class="control-block"><b>Municípios</b><div>'+cities.map(c=>`<label><input type="checkbox" data-city="${c.id}" checked> ${c.name}</label>`).join('')+'</div></div>';
+ $('chartControls').innerHTML='<div class="control-block"><b>Visualização</b><div><label for="chartMode">Tipo de gráfico</label><select id="chartMode"><option value="municipios">Comparação entre municípios (modelo atual)</option><option value="predios">Comparação por prédio (Cidade, Prefeitura, Câmara e Fórum)</option></select></div></div><div class="control-block" id="metricControl"><b>Indicadores</b><div>'+metrics.map(([k,n])=>`<label><input type="checkbox" data-metric="${k}" checked> ${n}</label>`).join('')+'</div></div><div class="control-block"><b>Municípios</b><div>'+cities.map(c=>`<label><input type="checkbox" data-city="${c.id}" checked> ${c.name}</label>`).join('')+'</div></div>';
  document.querySelectorAll('#chartControls input').forEach(x=>x.onchange=renderCharts);
+ $('chartMode').onchange=()=>{ $('metricControl').style.display=$('chartMode').value==='predios'?'none':''; renderCharts(); };
  $('toggleChart').onclick=()=>{const hide=!$('charts').hidden;$('charts').hidden=hide;$('chartControls').hidden=hide;$('toggleChart').textContent=hide?'Mostrar painel':'Ocultar painel';};
  renderCharts();
 }
 function renderCharts(){
  const chosen=[...document.querySelectorAll('[data-city]:checked')].map(x=>cities.find(c=>c.id===x.dataset.city)).filter(Boolean);
+ if($('chartMode')?.value==='predios'){renderBuildingCharts(chosen);return;}
  const metrics=[['NAIN','NAIN · Integração','NAIN'],['NACH','NACH · Escolha','NACH'],['income','Renda média','income'],['literacy','Alfabetização','literacy'],['population','População','population']].filter(m=>document.querySelector(`[data-metric="${m[0]}"]`)?.checked);
  $('charts').innerHTML=metrics.map(([key,title,field])=>{
   const vals=chosen.map(c=>{const r=indicatorRows.find(x=>norm(x.city)===norm(c.name));return {name:c.name,value:Number(r?.[field])};}).filter(x=>Number.isFinite(x.value));
@@ -249,6 +301,31 @@ function renderCharts(){
   const ticks=[0,.25,.5,.75,1].map(p=>{const v=min+(max-min)*p,yy=y(v);return `<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#e5ebee"/><text x="${left-9}" y="${yy+4}" text-anchor="end" font-size="10" fill="#637987">${fmt(v,field==='population'?0:2)}</text>`;}).join('');
   const marks=vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v.value)}" r="5" fill="${color}" stroke="#fff" stroke-width="2"><title>${v.name}: ${fmt(v.value,field==='population'?0:3)}</title></circle><text transform="translate(${x(i)},${h-bottom+13}) rotate(-38)" text-anchor="end" font-size="10" fill="#425b69">${v.name}</text>`).join('');
   return `<article class="chart-card line-chart-card"><h3><i class="metric-dot" style="background:${color}"></i>${title}</h3><div class="line-chart-wrap"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico em linhas de ${title} por município">${ticks}<line x1="${left}" y1="${top}" x2="${left}" y2="${h-bottom}" stroke="#9aaab3"/><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" stroke="#9aaab3"/><polyline points="${points}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${marks}</svg></div></article>`;
+ }).join('');
+}
+function renderBuildingCharts(chosen){
+ const series=[['Cidade','NAIN','NACH','#247bb5','circle'],['Prefeitura','prefeituraNAIN','prefeituraNACH','#ff7900','square'],['Câmara','camaraNAIN','camaraNACH','#2ca02c','triangle'],['Fórum','forumNAIN','forumNACH','#d62728','diamond']];
+ const metrics=[['NAIN','NAIN · Integração angular'],['NACH','NACH · Escolha angular']];
+ $('charts').innerHTML=metrics.map(([metric,title])=>{
+  const field=metric==='NAIN'?1:2,w=940,h=420,left=64,right=28,top=46,bottom=94;
+  const rows=chosen.map(c=>indicatorRows.find(r=>norm(r.city)===norm(c.name))).filter(Boolean);
+  const vals=rows.flatMap(r=>series.map(s=>Number(r[s[field]])).filter(Number.isFinite));
+  if(!vals.length)return `<article class="chart-card"><h3>${title}</h3><div class="empty">Não há valores disponíveis para os municípios selecionados.</div></article>`;
+  const min=Math.min(0,...vals),max=Math.max(...vals),range=max-min||1;
+  const x=i=>left+(rows.length===1?0:i*(w-left-right)/(rows.length-1)),y=v=>top+(max-v)/range*(h-top-bottom);
+  const ticks=[0,.25,.5,.75,1].map(p=>{const v=min+(max-min)*p,yy=y(v);return `<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#e1e6e9" stroke-dasharray="3 3"/><text x="${left-10}" y="${yy+4}" text-anchor="end" font-size="12" fill="#52636d">${fmt(v,2)}</text>`;}).join('');
+  const legend=series.map(s=>`<span class="building-legend-item"><i style="background:${s[3]}"></i>${s[0]}</span>`).join('');
+  const lines=series.map((s,si)=>{
+   const pts=rows.map((r,i)=>({x:x(i),v:Number(r[s[field]])})).filter(p=>Number.isFinite(p.v));
+   const path=pts.map(p=>`${p.x},${y(p.v)}`).join(' ');
+   const marks=pts.map(p=>{
+    let shape=s[4]==='square'?`<rect x="${p.x-5}" y="${y(p.v)-5}" width="10" height="10" fill="${s[3]}"/>`:s[4]==='triangle'?`<path d="M ${p.x} ${y(p.v)-6} L ${p.x+6} ${y(p.v)+5} L ${p.x-6} ${y(p.v)+5} Z" fill="${s[3]}"/>`:s[4]==='diamond'?`<path d="M ${p.x} ${y(p.v)-6} L ${p.x+6} ${y(p.v)} L ${p.x} ${y(p.v)+6} L ${p.x-6} ${y(p.v)} Z" fill="${s[3]}"/>`:`<circle cx="${p.x}" cy="${y(p.v)}" r="5" fill="${s[3]}"/>`;
+    return `${shape}<text x="${p.x}" y="${y(p.v)-10-(si%2)*11}" text-anchor="middle" font-size="11" font-weight="700" fill="#202b31">${fmt(p.v,2)}</text>`;
+   }).join('');
+   return `${pts.length>1?`<polyline points="${path}" fill="none" stroke="${s[3]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`:''}${marks}`;
+  }).join('');
+  const labels=rows.map((r,i)=>`<text transform="translate(${x(i)},${h-bottom+24}) rotate(-35)" text-anchor="end" font-size="12" fill="#344b57">${r.city}</text>`).join('');
+  return `<article class="chart-card line-chart-card building-chart-card"><h3>${title} — comparação por prédio</h3><div class="building-legend">${legend}</div><div class="line-chart-wrap"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}, comparação entre cidade, prefeitura, câmara e fórum por município">${ticks}<line x1="${left}" y1="${top}" x2="${left}" y2="${h-bottom}" stroke="#9aaab3"/><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" stroke="#9aaab3"/>${lines}${labels}</svg></div><p class="source-note">Valores conforme a planilha geral. Registros sem medida (*** ) não são plotados.</p></article>`;
  }).join('');
 }
 function setupASA(){
