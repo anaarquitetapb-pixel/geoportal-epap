@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id)||document.createElement('div');
 const fmt=(v,d=2)=>v==null||v===''||v==='***'?'—':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let data,cities=[],layers=[],indicatorRows=[],map,baseLayers={},activeLayers=new Map(),currentCity=null,asaRows=[],asaPage=0;
@@ -85,7 +85,7 @@ function renderArticles(){
  $('articleGrid').innerHTML=(data.articles||[]).map(a=>`<article class="article-card"><span class="article-icon">PDF</span><div><strong>${a.name}</strong><small>Documento em PDF</small><div class="article-actions"><a href="${a.file}" target="_blank" rel="noopener">Abrir documento ↗</a><a href="${a.file}" download>↓ Baixar PDF</a></div></div></article>`).join('');
 }
 function renderMethods(){
- if(data.flowchart)$('flowchart').src=data.flowchart;
+ if(data.flowchart){const flow=$('flowchart');flow.src=data.flowchart;flow.onerror=()=>{flow.alt='Fluxograma metodológico indisponível.';flow.hidden=true;};}
  const sel=$('factSheetCity');
  if(sel){sel.innerHTML=cities.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');$('generateFactSheet').onclick=()=>generateMunicipalFactSheet(sel.value);}
 }
@@ -351,4 +351,4 @@ function renderASAPage(){
  $('asaPage').textContent=`Página ${asaPage+1} de ${Math.max(1,Math.ceil(asaRows.length/30))}`;
  $('asaPrev').disabled=asaPage===0;$('asaNext').disabled=(asaPage+1)*30>=asaRows.length;
 }
-init().catch(e=>{document.body.insertAdjacentHTML('afterbegin',`<p style="padding:20px;background:#fee">Falha ao iniciar o Geoportal: ${e.message}</p>`);console.error(e)});
+init().catch(e=>{const msg=document.createElement('p');msg.style.cssText='padding:20px;background:#fee;color:#7b1d1d';msg.textContent='Falha ao iniciar o Geoportal: '+(e?.message||String(e));document.body.insertBefore(msg,document.body.firstChild);console.error('Falha de inicialização do GeoPortal EPAP',e);});
