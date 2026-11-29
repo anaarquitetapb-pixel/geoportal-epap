@@ -1,0 +1,15 @@
+REVISÃO 34 — GEOPORTAL EPAP
+Base: GeoPortal_EPAP_Revisao_33
+
+Alteração:
+- Atualização do primeiro parágrafo de “Comece Aqui > Sobre a pesquisa” para registrar que a pesquisa integra as atividades da disciplina “Espaço e Poder: Arquitetura dos Parlamentos”, vinculada ao Mestrado Profissional em Poder Legislativo da Câmara dos Deputados, ofertado por meio do CEFOR.
+
+Preservação:
+- Mantida a estrutura standalone (iniciar-windows.cmd, server.mjs e public).
+- Mantidos os mapas, dados GeoJSON, indicadores, gráficos, fichas municipais, imagens, planilhas, artigos, estilos e demais funcionalidades da Revisão 33.
+
+Teste local:
+1. Instale Node.js 22 ou superior.
+2. Abra a pasta standalone.
+3. Execute iniciar-windows.cmd.
+4. Acesse http://127.0.0.1:8080.
