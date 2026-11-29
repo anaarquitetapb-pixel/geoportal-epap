@@ -1,0 +1,13 @@
+REVISÃO 31 — GEOPORTAL EPAP
+Base: GeoPortal_EPAP_Revisao_30
+
+Alterações:
+1. Atualização da galeria “Para Revisar e Lembrar” com as 14 imagens recebidas no arquivo compactado.
+2. Substituição da Planilha Mestra de Metadados pelo arquivo Excel fornecido nesta conversa.
+3. Atualização do arquivo JSON utilizado pela visualização interna para refletir as sete abas e os registros da planilha Excel.
+4. Manutenção do acesso para baixar a planilha em formato .xlsx e consulta das abas diretamente no GeoPortal.
+5. Ampliação da tipografia da navegação superior, dos títulos e textos das abas e dos controles de metadados, com ajustes responsivos para telas menores.
+6. Preservação dos mapas, camadas geoespaciais, gráficos, fichas municipais, artigos, recursos e demais funcionalidades existentes na Revisão 30.
+
+Estrutura de execução:
+Abrir standalone/index.html em servidor local ou utilizar iniciar-windows.cmd.

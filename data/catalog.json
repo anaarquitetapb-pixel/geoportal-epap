@@ -1103,27 +1103,27 @@
   "research": "A pesquisa investiga as relações entre configuração espacial, características sociodemográficas e localização dos equipamentos institucionais em oito cidades de pequeno porte da Paraíba: Água Branca, Baía da Traição, Juru, Marcação, Nova Floresta, Cachoeira dos Índios, Pirpirituba e Umbuzeiro. O estudo busca compreender como a organização da rede viária se relaciona com a acessibilidade configuracional e a inserção urbana das sedes dos poderes Executivo, Legislativo e Judiciário, considerando também indicadores de renda e alfabetização da população.\n\nABORDAGEM METODOLÓGICA\n\nA investigação utiliza a Sintaxe Espacial, por meio da Análise Segmentar Angular (ASA), aplicada a modelos de rede viária representados por Road Centre Lines (RCL), que correspondem às linhas centrais das vias. São analisados os indicadores de integração angular (NAIN) e escolha angular (NACH), que permitem investigar, respectivamente, a proximidade configuracional e o potencial de atravessamento dos segmentos viários. A esses dados são integradas informações sociodemográficas provenientes do IBGE, especialmente renda e alfabetização, utilizando ferramentas de geoprocessamento, programação e análise espacial, como QGIS, Python/OSMnx e DepthmapX.\n\nO GEOPORTAL\n\nO Geoportal é um desdobramento da pesquisa, desenvolvido para reunir, organizar, visualizar e compartilhar publicamente as informações produzidas. A plataforma integra bases cartográficas, redes viárias, indicadores configuracionais e dados sociodemográficos em um ambiente interativo de consulta e exploração territorial. Seu propósito é ampliar o acesso à informação geográfica, facilitar a comparação entre cidades e contribuir para a divulgação científica, a democratização dos dados e o desenvolvimento de novas pesquisas sobre a organização do espaço urbano.",
   "articles": [
     {
-      "name": "1 jones2009",
+      "name": "Putting Architecture in its Social Place: A Cultural Political Economy of Architecture — Paul Jones (2009)",
       "file": "articles/1_jones2009.pdf"
     },
     {
-      "name": "2 kerr2016",
+      "name": "Architecture, Symbolic Capital and Elite Mobilisations: The Case of the Royal Bank of Scotland Corporate Campus — Ron Kerr e Sarah Robinson (2015)",
       "file": "articles/2_kerr2016.pdf"
     },
     {
-      "name": "3 gonzales2022",
+      "name": "Excavating Europe’s Last Fascist Monument: The Valley of the Fallen (Spain)",
       "file": "articles/3_gonzales2022.pdf"
     },
     {
-      "name": "4 teerds2022",
+      "name": "The Space Between: An Architectural Examination of Hannah Arendt’s Notions of “Public Space” and “World” — Hans Teerds (2022)",
       "file": "articles/4_teerds2022.pdf"
     },
     {
-      "name": "5 leclercqPojani2021",
+      "name": "Public Space Privatisation: Are Users Concerned? — Els Leclercq e Dorina Pojani (2023)",
       "file": "articles/5_leclercqPojani2021.pdf"
     },
     {
-      "name": "david milne architecture politics public realm",
+      "name": "Architecture, Politics and the Public Realm — David Milne (1981)",
       "file": "articles/david_milne_architecture_politics_public_realm.pdf"
     },
     {
@@ -1149,56 +1149,60 @@
   ],
   "reviewImages": [
     {
-      "name": "Infográfico Colorido sobre Choice de Rotas",
-      "url": "review/Infográfico Colorido sobre Choice de Rotas.png"
+      "name": "Choice de Rotas",
+      "url": "review/choice-de-rotas.png"
     },
     {
-      "name": "Infográfico de Integração Global Viária",
-      "url": "review/Infográfico de Integração Global Viária.png"
+      "name": "Configuração Espacial Urbana",
+      "url": "review/configuracao-espacial-urbana.png"
     },
     {
       "name": "Infográfico de Integração Local",
-      "url": "review/Infográfico de Integração Local.png"
-    },
-    {
-      "name": "Infográfico de Lote, Terreno e Gleba",
-      "url": "review/Infográfico de Lote, Terreno e Gleba.png"
-    },
-    {
-      "name": "Infográfico de Sinergia e Inteligibilidade",
-      "url": "review/Infográfico de Sinergia e Inteligibilidade.png"
+      "url": "review/infografico-de-integracao-local.png"
     },
     {
       "name": "Infográfico sobre segregação socioespacial",
-      "url": "review/Infográfico sobre segregação socioespacial.png"
+      "url": "review/infografico-sobre-segregacao-socioespacial.png"
     },
     {
-      "name": "Infográfico sobre Urbanidade五分彩",
-      "url": "review/Infográfico sobre Urbanidade五分彩.png"
+      "name": "Integração Global Viária",
+      "url": "review/integracao-global-viaria.png"
     },
     {
-      "name": "Infográfico_ Configuração Espacial Urbana",
-      "url": "review/Infográfico_ Configuração Espacial Urbana.png"
+      "name": "Lote, Terreno e Gleba",
+      "url": "review/lote-terreno-e-gleba.png"
     },
     {
-      "name": "Infográfico_ Prefeitura, Câmara e Fórum",
-      "url": "review/Infográfico_ Prefeitura, Câmara e Fórum.png"
+      "name": "Lógica Social do Espaço",
+      "url": "review/logica-social-do-espaco.png"
     },
     {
       "name": "Mapa Axial e Segmentos Viários",
-      "url": "review/Mapa Axial e Segmentos Viários.png"
+      "url": "review/mapa-axial-e-segmentos-viarios.png"
     },
     {
       "name": "Movimento natural e sintaxe espacial",
-      "url": "review/Movimento natural e sintaxe espacial.png"
+      "url": "review/movimento-natural-e-sintaxe-espacial.png"
     },
     {
-      "name": "Município e cidade em síntese",
-      "url": "review/Município e cidade em síntese.png"
+      "name": "Município e cidade",
+      "url": "review/municipio-e-cidade.png"
+    },
+    {
+      "name": "Prefeitura, Câmara e Fórum",
+      "url": "review/prefeitura-camara-e-forum.png"
+    },
+    {
+      "name": "Sinergia e Inteligibilidade",
+      "url": "review/sinergia-e-inteligibilidade.png"
     },
     {
       "name": "Topologia e Grafos na Sintaxe Espacial",
-      "url": "review/Topologia e Grafos na Sintaxe Espacial.png"
+      "url": "review/topologia-e-grafos-na-sintaxe-espacial.png"
+    },
+    {
+      "name": "Urbanidade",
+      "url": "review/urbanidade.png"
     }
   ]
 }

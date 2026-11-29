@@ -1,0 +1,565 @@
+{
+  "sheets": [
+    {
+      "name": "Identificacao_Projeto",
+      "title": "IDENTIFICAÇÃO GERAL DO PROJETO",
+      "description": "Reúne a identificação institucional, os objetivos, a autoria, a abrangência, a versão e as informações gerais do GeoPortal EPAP.",
+      "headers": [
+        "id_projeto*",
+        "nome_projeto*",
+        "sigla",
+        "subtitulo",
+        "objetivo",
+        "tema_principal",
+        "responsavel_autoria",
+        "instituicao_vinculo",
+        "abrangencia_geografica",
+        "municipios_estudados",
+        "periodo_estudo",
+        "idioma",
+        "data_criacao",
+        "data_atualizacao",
+        "versao_portal",
+        "url_portal",
+        "contato_publico",
+        "licenca_uso",
+        "citacao_recomendada",
+        "observacoes"
+      ],
+      "rows": [
+        [
+          "EPAP-001",
+          "GeoPortal EPAP",
+          "EPAP",
+          "Espaço e Poder: Arquitetura dos Parlamentos",
+          "Plataforma de pesquisa e divulgação científica dedicada à análise configuracional, à localização de equipamentos institucionais e à relação com características sociodemográficas de pequenas cidades.",
+          "Arquitetura institucional; configuração espacial; Sintaxe Espacial; planejamento urbano",
+          "Autoria do projeto: Ana Almeida ",
+          "CEFOR - Centro de Formação, Treinamento e Aperfeiçoamento da Câmara dos Deputados",
+          "Oito municípios da Paraíba",
+          "Água Branca; Baía da Traição; Juru; Marcação; Nova Floresta; Cachoeira dos Índios; Pirpirituba; Umbuzeiro",
+          "Agosto a Dezembro de 2026",
+          "Português (Brasil)",
+          "01/11/2026",
+          "29/11/2026",
+          "Versão 1.2.0 | Atualizado em novembro de 2026",
+          "https://anaarquitetapb-pixel.github.io/geoportal-epap/",
+          "anaarquiteta.pb@gmail.com",
+          "política de acesso aberto, com atribuição de autoria",
+          "GeoPortal EPAP — Espaço e Poder: Arquitetura dos Parlamentos. Disponível em: https://anaarquitetapb-pixel.github.io/geoportal-epap/ ",
+          "O portal reúne mapas, camadas geoespaciais, indicadores configuracionais, dados sociodemográficos, gráficos, fichas municipais, artigos, imagens e materiais de consulta.  diretamente no repositório publicado."
+        ]
+      ]
+    },
+    {
+      "name": "Dados_Territoriais",
+      "title": "DADOS TERRITORIAIS",
+      "description": "Apresenta as bases territoriais utilizadas na pesquisa, como limites municipais, recortes urbanos e setores censitários, com suas fontes e referências.",
+      "headers": [
+        "id_dado*",
+        "municipio",
+        "nome_camada*",
+        "descricao_resumo*",
+        "tema_subtema",
+        "tipo_dado_geometria",
+        "unidade_territorial",
+        "fonte_produtora*",
+        "url_fonte",
+        "data_referencia",
+        "data_acesso_extracao",
+        "formato_arquivo",
+        "metodo_preparacao",
+        "status_publicacao"
+      ],
+      "rows": [
+        [
+          "EPAP-TERR-01-01",
+          "Para todos",
+          "Limite municipal",
+          "Registro de catálogo para a base territorial de Água Branca–PB. ",
+          "Base territorial / divisão político-administrativa",
+          "Polígono",
+          "Município",
+          "IBGE ",
+          "https://www.ibge.gov.br/",
+          "2026",
+          "01/10/2026",
+          "GeoJSON ",
+          "Preparação e compatibilização em SIG;",
+          "Em revisão"
+        ],
+        [
+          "EPAP-TERR-01-02",
+          "Para todos",
+          "Recorte urbano de estudo",
+          "Registro de catálogo para a base territorial de Água Branca–PB. ",
+          "Base territorial / delimitação da área de análise",
+          "Polígono",
+          "Área urbana / recorte de estudo",
+          "IBGE ",
+          "https://www.ibge.gov.br/",
+          "2026",
+          "01/10/2026",
+          "GeoJSON ",
+          "Preparação e compatibilização em SIG;",
+          "Em revisão"
+        ],
+        [
+          "EPAP-TERR-01-03",
+          "Para todos",
+          "Setores censitários",
+          "Registro de catálogo para a base territorial de Água Branca–PB. ",
+          "Base territorial / unidade estatística",
+          "Polígono",
+          "Setor censitário",
+          "IBGE ",
+          "https://www.ibge.gov.br/",
+          "2026",
+          "01/10/2026",
+          "GeoJSON ",
+          "Preparação e compatibilização em SIG;",
+          "Em revisão"
+        ]
+      ]
+    },
+    {
+      "name": "Redes_Viarias",
+      "title": "REDES VIÁRIAS — ROAD CENTRE LINES",
+      "description": "Apresenta a documentação das redes viárias Road Centre Lines, incluindo origem, extração, recortes, critérios de preparação e validação topológica.",
+      "headers": [
+        "id_rede*",
+        "municipio*",
+        "nome_camada*",
+        "descricao_resumo*",
+        "fonte_rede*",
+        "url_fonte",
+        "data_extracao*",
+        "recorte_espacial",
+        "criterios_inclusao_vias",
+        "tipo_rede_representacao",
+        "geometria",
+        "formato_arquivo",
+        "software_ferramenta",
+        "tratamento_topologico",
+        "responsavel_processamento",
+        "data_processamento",
+        "status_publicacao"
+      ],
+      "rows": [
+        [
+          "EPAP-RCL",
+          "Para todos",
+          "Rede viária urbana — Água Branca",
+          "Rede viária utilizada como base da análise configuracional de Água Branca–PB. ",
+          "OpenStreetMap (OSM) ",
+          "https://www.openstreetmap.org/ ",
+          "01/10/2026",
+          "Rede viária urbana do município; ",
+          "Leitura e análise em ambiente Python com delimitação para recorte de ruas apenas dirigíveis",
+          "Road Centre Lines (RCL) / representação segmentar ",
+          "Linha",
+          "GeoJSON",
+          "Python; OSMnx; GeoPandas; QGIS",
+          "Simplificação das redes em QGIS, método de simplificação - Douglas-Peucker, tolerência de 5 metros ",
+          "Projeto GeoPortal EPAP",
+          "01/11/2026",
+          "Em revisão"
+        ]
+      ]
+    },
+    {
+      "name": "Indicadores_NAIN_NACH",
+      "title": "INDICADORES CONFIGURACIONAIS — NAIN E NACH",
+      "description": "Reúne os parâmetros e resultados das análises configuracionais NAIN e NACH, com município, escala, software e classificação cartográfica.",
+      "headers": [
+        "id_indicador*",
+        "municipio*",
+        "indicador*",
+        "descricao_interpretacao*",
+        "metodo_analise*",
+        "software*",
+        "versao_software",
+        "tipo_representacao",
+        "unidade_analise",
+        "metodo_classificacao_mapa",
+        "numero_classes",
+        "paleta_cores",
+        "data_processamento",
+        "responsavel_processamento",
+        "formato_resultado",
+        "status_publicacao"
+      ],
+      "rows": [
+        [
+          "EPAP-ASA",
+          "Para todos",
+          "NAIN e NACH",
+          "Indicadores normalizados de integração e escolha angular, que expressam, respectivamente, o potencial de acessibilidade configuracional e o potencial de passagem dos segmentos da rede viária, considerando os parâmetros e raios de análise estabelecidos.",
+          "Análise Segmentar Angular (ASA)",
+          "DepthmapX e Toolkit Space Syntax",
+          "QGIS Desktop 3.32.3",
+          "Rede segmentar / Road Centre Lines",
+          "Segmentos da rede viária",
+          "Quantis",
+          "5",
+          "Spectral invertida — padrão visual informado para os mapas ASA",
+          "01/11/2026",
+          "Projeto GeoPortal EPAP",
+          "GeoJSON ",
+          "Em revisão"
+        ]
+      ]
+    },
+    {
+      "name": "Equipamentos",
+      "title": "EQUIPAMENTOS INSTITUCIONAIS",
+      "description": "Identifica as Prefeituras, Câmaras Municipais e Fóruns analisados, com localização, atributos e relação com a rede viária.",
+      "headers": [
+        "id_equipamento*",
+        "municipio*",
+        "tipo_equipamento*",
+        "nome_oficial*",
+        "endereco",
+        "status_publicacao"
+      ],
+      "rows": [
+        [
+          "EPAP-EQ-01-PREF",
+          "Água Branca–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Água Branca ",
+          "PB 306 - Centro, Água Branca - PB, 58748-000\nhttps://aguabranca.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-01-CAM",
+          "Água Branca–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Água Branca – Casa João da Silva Lima",
+          "R. José Barbosa, Água Branca - PB, 58748-000\nhttps://camaraaguabranca.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-01-FOR",
+          "Água Branca–PB",
+          "Fórum",
+          "Fórum Conselheiro Luiz Nunes Alves",
+          "86 R. Joana Matildes da Conceição",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-02-PREF",
+          "Baía da Traição–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Baía da Traição ",
+          "R. Dom Pedro II, 681 - Centro, Baía da Traição - PB, 58295-000\nhttps://www.baiadatraicao.pb.gov.br/ ",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-02-CAM",
+          "Baía da Traição–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Baía da Traição – Casa Leovegildo Amorim",
+          "Rua Nossa Senhora da Penha, S/ N - Centro, Baía da Traição - PB, 58295-000\nhttp://cmbaiadatraicao.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-02-FOR",
+          "Baía da Traição–PB",
+          "Fórum",
+          "sem equipamento judiciário próprio",
+          "•\tNome: Fórum Desembargador Francisco Espínola.\n•\tInstituição: Tribunal de Justiça do Estado da Paraíba (TJPB).\n•\tEndereço: Rua Tenente José de França, s/n, Centro, Rio Tinto (PB).",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-03-PREF",
+          "Juru–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Jurú",
+          "Pc Manoel Florentino Medeiros, 29, Juru - PB, 58750-000\nhttps://juru.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-03-CAM",
+          "Juru–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Juru – Casa Antônio Luiz Leite",
+          "Av. Cap. Dalmo Teixeira, 234, Juru - PB, 58750-000\nhttps://camarajuru.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-03-FOR",
+          "Juru–PB",
+          "Fórum",
+          "SEM EQUIPAMENTO JUDICIÁRIO PRÓPRIO",
+          "",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-04-PREF",
+          "Marcação–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Marcação - PB",
+          "Rua Manoel Benevonuto do Prado, 257, Centro Marcação/PB - CEP:, Marcação - PB, 58294-000\nhttps://www.marcacao.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-04-CAM",
+          "Marcação–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Marcação – Casa Selma Maria de Oliveira Silva",
+          "R. Principal, 1 - Centro, Marcação - PB, 58297-000\nhttps://www.cmmarcacao.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-04-FOR",
+          "Marcação–PB",
+          "Fórum",
+          "SEM EQUIPAMENTO JUDICIÁRIO PRÓPRIO",
+          "•\tPoder: Judiciário.\n•\tEquipamento: Fórum da Comarca de Rio Tinto.\n•\tMunicípio do equipamento: Rio Tinto (PB).\n•\tMarcação: sem Fórum próprio identificado.",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-05-PREF",
+          "Nova Floresta–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Nova Floresta",
+          "R. Pref. Benedito Marinho, 293, Nova Floresta - PB, 58178-000\nhttp://www.novafloresta.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-05-CAM",
+          "Nova Floresta–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Nova Floresta\n - Casa Elpídio Sabino de Oliveira",
+          "R. Pref. Felinto Florentino, 802, Nova Floresta - PB, 58178-000\nhttps://www.camaradenovafloresta.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-05-FOR",
+          "Nova Floresta–PB",
+          "Fórum",
+          "SEM EQUIPAMENTO JUDICIÁRIO PRÓPRIO",
+          "•\tPoder: Judiciário.\n•\tEquipamento de referência: Fórum da Comarca de Cuité.\n•\tMunicípio onde está localizado: Cuité (PB).",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-06-PREF",
+          "Cachoeira dos Índios–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Cachoeira dos Índios",
+          "Av. Governador João Agripino Filho, 20, R. José Leite Rolim - Bairro Antônio, Cachoeira dos Índios - PB, 58935-000\nhttps://www.cachoeiradosindios.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-06-CAM",
+          "Cachoeira dos Índios–PB",
+          "Câmara Municipal",
+          "",
+          "Av. Epitácio Pessoa, 128 - Cachoeira dos Índios, PB, 58935-000",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-06-FOR",
+          "Cachoeira dos Índios–PB",
+          "Fórum",
+          "SEM EQUIPAMENTO JUDICIÁRIO PRÓPRIO",
+          "•\tNome: Fórum Promotor Ferreira Júnior.\n•\tInstituição: Tribunal de Justiça do Estado da Paraíba (TJPB).\n•\tEndereço: Rua Comandante Vital Rolim, s/n, Centro, Cajazeiras (PB). ",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-07-PREF",
+          "Pirpirituba–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Pirpirituba",
+          "R. Prof. Félix Cantalice, 133 - Centro, Pirpirituba - PB, 58213-000\nhttp://pirpirituba.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-07-CAM",
+          "Pirpirituba–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Pirpirituba-PB - Casa Antônio Leopoldo Batista",
+          "R. João Pessoa, 118, Pirpirituba - PB, 58213-000",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-07-FOR",
+          "Pirpirituba–PB",
+          "Fórum",
+          "Pirpirituba (PB) possui um antigo Fórum próprio, mas a comarca foi desinstalada e agregada à Comarca de Guarabira.",
+          "",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-08-PREF",
+          "Umbuzeiro–PB",
+          "Prefeitura",
+          "Prefeitura Municipal de Umbuzeiro",
+          "",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-08-CAM",
+          "Umbuzeiro–PB",
+          "Câmara Municipal",
+          "Câmara Municipal de Umbuzeiro – Casa Napoleão Laureano",
+          "Av. Dr. Carlos Pessoa, s/n - 1º Andar - Umbuzeiro, PB, 58497-000\nhttps://www.cmumbuzeiro.pb.gov.br/",
+          "Em revisão"
+        ],
+        [
+          "EPAP-EQ-08-FOR",
+          "Umbuzeiro–PB",
+          "Fórum",
+          "Fórum Dr. Roberto Pessoa",
+          "Rua Epitácio Pessoa, nº 140, Centro, Umbuzeiro – PB",
+          "Em revisão"
+        ]
+      ]
+    },
+    {
+      "name": "Dados_Sociodemograficos",
+      "title": "Dados_Sociodemograficos",
+      "description": "Organiza as variáveis sociodemográficas por município, com conceitos, unidades, anos de referência, fontes e escalas territoriais.",
+      "headers": [
+        "id_variavel*",
+        "municipio*",
+        "variavel*",
+        "descricao_conceito*",
+        "valor",
+        "unidade_medida",
+        "unidade_territorial",
+        "ano_referencia*",
+        "data_acesso",
+        "metodo_calculo_tratamento",
+        "formato_arquivo",
+        "responsavel_registro",
+        "status_publicacao"
+      ],
+      "rows": [
+        [
+          "EPAP-SOC-01-POP",
+          "Todos",
+          "População",
+          "População residente do Município",
+          "municipios_9mil_10mil",
+          "Unidade de habitantes",
+          "município",
+          "População estimada (IBGE, 2026)",
+          "01/11/2026",
+          "A CONFIRMAR — documentar fórmula, agregação, conversão de unidade e tratamento de ausências",
+          "CSV, GeoJSON ",
+          "Projeto GeoPortal EPAP",
+          "Em revisão"
+        ],
+        [
+          "EPAP-SOC-01-REN",
+          "Todos",
+          "Renda",
+          "Valor do rendimento nominal médio mensal das pessoas responsáveis com rendimentos por domicílios particulares permanentes ocupados",
+          "Valor do rendimento nominal médio mensal das pessoas responsáveis com rendimentos por domicílios particulares permanentes ocupados - Agregados_por_bairros_renda_responsavel_BR\n\n\n\n\nV06001 \nV06004/R$1.212,00\n",
+          "Renda média calculada por Salários Mínimos - / est20004['Var05']\n•\tDivide o total de rendimentos pelo total de responsáveis.\n•\té o valor médio por responsável \n\n média ponderada em R$ por responsável do município inteiro.\nPara converter em salários mínimos de 2022, dividir por 1212",
+          "Sede do Município (Cidade) por setores censitários",
+          "Senso IBGE, 2022",
+          "01/11/2026",
+          "est20004['Var06']\n•\tÉ a coluna da média do rendimento nominal mensal dos responsáveis (em R$)\n•\tessa é a média em cada setor censitário.\nest20004['Var05']\n•\tÉ a quantidade de responsáveis por domicílios particulares permanentes em cada setor.\n•\tServe como peso para calcular uma média ponderada.\nest20004['Var06']  x est20004['Var05']\n•\tMultiplica a média do setor pelo número de responsáveis naquele setor.\n•\tIsso “desfaz” a média e volta ao valor total de rendimentos representado por aquele setor.\n\n•\tSoma os totais de todos os setores.\n/ est20004['Var05']\n•\tDivide o total de rendimentos pelo total de responsáveis.\n•\té o valor médio por responsável em Campina Grande.\n\n média ponderada em R$ por responsável do município inteiro.\nPara converter em salários mínimos de 2000, dividir por 151\n\n\n\n\nV06001 \nV06004/R$1.212,00\nTabela Excel",
+          "CSV, GeoJSON ",
+          "Projeto GeoPortal EPAP",
+          "Em revisão"
+        ],
+        [
+          "EPAP-SOC-01-ALF",
+          "Todos",
+          "Alfabetização",
+          "Domicílios Particulares Permanentes Ocupados, Pessoa responsável pelo domicílio, Pessoas alfabetizadas, Sexo masculino, 15 anos ou mais Sexo feminino, 15 anos ou mais",
+          "Domicílios Particulares Permanentes Ocupados, Pessoa responsável pelo domicílio, Pessoas alfabetizadas, Sexo masculino, 15 anos ou mais Sexo feminino, 15 anos ou mais - Agregados_por_bairros_alfabetização _BR\n\n\n\nV00748 a V00760 (alfabetizadas – 15anos+)\nV00644 a V00656\n(população – 15anos+)\n\nTabela Excel – linha736\n\n\n\nV00748 a V00760 (alfabetizadas – 15anos+)\nV00644 a V00656\n(população – 15anos+)\n\nTabela Excel – linha736",
+          "Percentual de Alfabetizados",
+          "Sede do Município (Cidade) por setores censitários",
+          "Senso IBGE, 2022",
+          "01/11/2026",
+          "Agregados_por_bairros_alfabetização _BR\n\n\n\nV00748 a V00760 (alfabetizadas – 15anos+)\nV00644 a V00656\n(população – 15anos+)\n\nTabela Excel – linha736",
+          "CSV, GeoJSON ",
+          "Projeto GeoPortal EPAP",
+          "Em revisão"
+        ]
+      ]
+    },
+    {
+      "name": "Produtos_Cartograficos",
+      "title": "PRODUTOS CARTOGRÁFICOS E ANALÍTICOS",
+      "description": "Inventaria os mapas, gráficos, fichas municipais, tabelas e demais produtos cartográficos e analíticos disponibilizados no portal.",
+      "headers": [
+        "id_produto*",
+        "municipio",
+        "titulo_produto*",
+        "tipo_produto*",
+        "descricao_resumo*",
+        "camadas_dados_origem_ids",
+        "software_ferramenta",
+        "data_producao",
+        "escala_ou_extensao",
+        "formato_arquivo",
+        "autor_responsavel",
+        "status_publicacao"
+      ],
+      "rows": [
+        [
+          "EPAP-PROD-001",
+          "Multimunicipal",
+          "Explorador territorial do GeoPortal EPAP",
+          "Painel",
+          "Interface de consulta de camadas territoriais e temáticas do projeto.",
+          "Registros das abas Dados_Territoriais, Redes_Viarias, Indicadores_NAIN_NACH e Dados_Sociodemograficos",
+          "Aplicação web / GitHub Pages; ",
+          "agosto a dezembro 2026",
+          "Oito municípios da Paraíba; confirmar extensão de cada camada",
+          "Web",
+          "Autoria do GeoPortal EPAP",
+          "Em revisão"
+        ],
+        [
+          "EPAP-PROD-002",
+          "Multimunicipal",
+          "Fichas-resumo municipais",
+          "Ficha municipal",
+          "Fichas de síntese por município, com mapas, indicadores configuracionais, localização de equipamentos e dados sociodemográficos, conforme conteúdo efetivamente disponível.",
+          "Redes viárias; indicadores ASA; equipamentos institucionais; dados sociodemográficos",
+          "Aplicação web; ",
+          "agosto a dezembro 2026",
+          "Uma ficha por município estudado",
+          "WEB e PDF ",
+          "Autoria do GeoPortal EPAP",
+          "Em revisão"
+        ],
+        [
+          "EPAP-PROD-003",
+          "Multimunicipal",
+          "Gráficos comparativos e gráficos dos equipamentos institucionais",
+          "Gráfico",
+          "Visualizações gráficas dos indicadores e/ou dos edifícios institucionais disponibilizadas no portal.",
+          "Equipamentos institucionais; resultados ASA; dados sociodemográficos, conforme cada gráfico",
+          "Aplicação web; ambiente Python e Bibliotecas geopandas",
+          "agosto a dezembro 2026",
+          "Por município e/ou comparação entre municípios",
+          "Interface web; ",
+          "Autoria do GeoPortal EPAP",
+          "Em revisão"
+        ],
+        [
+          "EPAP-PROD-004",
+          "Multimunicipal",
+          "Mapas temáticos de análise configuracional",
+          "Mapa temático",
+          "Mapas temáticos da rede viária e dos indicadores configuracionais.",
+          "Redes viárias e resultados NAIN/NACH",
+          "DepthmapX; QGIS; ambiente Python e Bibliotecas geopandas",
+          "agosto a dezembro 2026",
+          "Oito municípios; escala de cada mapa a confirmar",
+          "Mapa web; ",
+          "Autoria do GeoPortal EPAP",
+          "Em revisão"
+        ]
+      ]
+    }
+  ]
+}

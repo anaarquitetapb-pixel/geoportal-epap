@@ -1,0 +1,10 @@
+REVISÃO 32 — GEOPORTAL EPAP
+Base: GeoPortal_EPAP_Revisao_31
+
+Alterações desta revisão:
+1. Atualização das descrições exibidas abaixo do título “Planilha Mestra de Metadados”: cada aba apresenta uma frase declarativa que resume seu conteúdo, e a frase muda conforme a aba selecionada.
+2. Ampliação global da tipografia do GeoPortal, incluindo navegação, títulos, textos, mapas, legendas, filtros, tabelas, gráficos, fichas, botões, galeria e visualizador de metadados.
+3. Ajustes responsivos para manter legibilidade e navegação em telas menores.
+4. Preservação das funcionalidades, dos dados e dos recursos existentes na Revisão 31.
+
+Execução local: abrir standalone/index.html em servidor local ou utilizar standalone/iniciar-windows.cmd.

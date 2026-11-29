@@ -8,7 +8,7 @@ const blue=['#eff3ff','#c6dbef','#9ecae1','#4292c6','#084594'];
 const chartColors={NAIN:'#247ba0',NACH:'#e07a32',income:'#d94f8b',literacy:'#3a9d8f',population:'#8064a2'};
 async function init(){
  data=await (await fetch('data/catalog.json')).json();cities=data.cities;layers=data.layers;indicatorRows=data.indicators;
- renderStart();renderNav();renderTables();renderReview();renderArticles();renderAccess();renderMethods();setupMap();setupCharts();setupASA();setupImageModal();
+ renderStart();renderNav();renderTables();renderReview();renderArticles();renderAccess();renderMethods();setupMap();setupCharts();setupASA();setupImageModal();setupMetadataViewer();
 }
 function emphasizeKeywords(text){
  const terms=['Sintaxe Espacial','Análise Segmentar Angular','ASA','Road Centre Lines','RCL','NAIN','NACH','configuração espacial','morfologia urbana','dados sociodemográficos','geoprocessamento','geoinformação','QGIS','Python/OSMnx','DepthmapX','IBGE','Geoportal','equipamentos institucionais','renda','alfabetização'];
@@ -50,6 +50,33 @@ function renderTables(){
 }
 function renderGallery(){
  $('galleryGrid').innerHTML=data.images.filter(im=>im.kind!=='institution').map(im=>`<article class="gallery-card"><a href="${im.url}" class="preview-image" data-full-image="${im.url}" data-image-name="${im.name}"><img loading="lazy" src="${im.url}" alt="${im.name}"><div>${im.name}</div></a><a class="download-image" href="${im.url}" download>↓ Baixar imagem</a></article>`).join('');
+}
+function setupMetadataViewer(){
+ const modal=$('metadataViewer'),open=$('openMetadataViewer'),close=$('closeMetadataViewer');
+ const tabs=$('metadataSheetTabs'),desc=$('metadataSheetDescription'),table=$('metadataTableContainer'),search=$('metadataSearch'),count=$('metadataRowCount');
+ if(!modal||!open||!close||!tabs||!table||!search)return;
+ let workbook=null,active=0;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const render=()=>{
+  if(!workbook||!workbook.sheets.length)return;
+  const sheet=workbook.sheets[active];desc.textContent=sheet.description||sheet.title;
+  tabs.innerHTML=workbook.sheets.map((sh,i)=>`<button type="button" role="tab" aria-selected="${i===active}" class="metadata-tab ${i===active?'active':''}" data-sheet-index="${i}">${esc(sh.title||sh.name)}</button>`).join('');
+  const term=norm(search.value.trim());
+  const filtered=sheet.rows.filter(row=>!term||row.some(cell=>norm(cell).includes(term)));
+  count.textContent=`${filtered.length} de ${sheet.rows.length} registro(s)`;
+  if(!sheet.headers.length){table.innerHTML='<p class="empty">Esta aba não possui colunas identificadas.</p>';return;}
+  table.innerHTML=`<table class="metadata-data-table"><thead><tr>${sheet.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${filtered.map(row=>`<tr>${sheet.headers.map((_,i)=>`<td>${esc(row[i]??'')||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table>${filtered.length?'':'<p class="empty">Nenhum registro corresponde ao filtro informado.</p>'}`;
+ };
+ open.onclick=async()=>{
+  try{if(!workbook)workbook=await (await fetch('data/metadados-viewer.json')).json();
+   active=0;search.value='';render();modal.hidden=false;document.body.classList.add('metadata-viewer-open');
+  }catch(err){console.error('Falha ao abrir metadados',err);alert('Não foi possível carregar a visualização dos metadados. Você ainda pode baixar a planilha Excel.');}
+ };
+ tabs.onclick=e=>{const b=e.target.closest('[data-sheet-index]');if(!b)return;active=Number(b.dataset.sheetIndex);search.value='';render();};
+ search.oninput=render;
+ const dismiss=()=>{modal.hidden=true;document.body.classList.remove('metadata-viewer-open');};
+ close.onclick=dismiss;modal.onclick=e=>{if(e.target===modal)dismiss();};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)dismiss();});
 }
 function setupImageModal(){
  const modal=$('imageModal'),img=$('imageModalContent'),download=$('imageModalDownload');

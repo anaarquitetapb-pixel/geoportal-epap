@@ -1,0 +1,5 @@
+REVISAO 27 — DESCRIÇÕES DAS ABAS DE METADADOS
+
+Atualização: cada uma das sete abas da Planilha Mestra de Metadados agora apresenta uma descrição própria, explicando o conteúdo e a finalidade dos registros daquela planilha.
+
+As descrições foram atualizadas no arquivo data/metadados-viewer.json. Não foram alterados os registros da planilha, as demais funcionalidades do portal ou a estrutura das abas.
