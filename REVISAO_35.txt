@@ -1,0 +1,15 @@
+REVISÃO 35 — GEOPORTAL EPAP
+Base: Revisão 34 — foto final da autora
+
+Alteração desta revisão:
+- Consolidação e identificação do pacote como Revisão 35, mantendo a fotografia final da autora em public/images/comece-foto-da-autora.png.
+
+Preservação:
+- Mantidos integralmente os arquivos, conteúdos, mapas, dados GeoJSON, indicadores, gráficos, fichas municipais, imagens, planilhas, artigos, estilos, código e funcionalidades da Revisão 34.
+- Nenhuma alteração adicional foi realizada no conteúdo ou no funcionamento do GeoPortal.
+
+Teste local:
+1. Extraia a pasta GeoPortal_EPAP_Reorganizado.
+2. Entre em standalone.
+3. Execute iniciar-windows.cmd.
+4. Acesse http://127.0.0.1:8080.

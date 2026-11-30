@@ -1,0 +1,12 @@
+REVISÃO 36 — GEOPORTAL EPAP
+
+Alterações desta versão:
+1. Inclusão da aba “Produção em desenvolvimento”, posicionada imediatamente após “Etapas Metodológicas”.
+2. Conversão da apresentação EPAP_Artigo_Ana Almeida.pptx para PDF e incorporação do documento na nova aba por visualizador PDF (iframe), sem exigir download para leitura. Link para abrir em nova janela também disponível.
+3. Inclusão da imagem “NAIN e NACH · Road Centre Lines” na coleção da aba “Para Revisar e Lembrar”.
+4. Preservação dos dados, mapas, gráficos, metadados e funcionalidades da Revisão 35.
+
+Texto de apresentação da nova aba:
+“Esta seção reúne resultados preliminares de uma produção científica em desenvolvimento, dedicada à análise da configuração espacial e da inserção urbana dos equipamentos institucionais. O material será aprofundado e aperfeiçoado para posterior submissão a periódico científico.”
+
+Observação: o PDF é uma conversão da apresentação PowerPoint fornecida para permitir a visualização diretamente no GeoPortal.
